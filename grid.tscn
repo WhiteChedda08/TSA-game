@@ -410,3 +410,9 @@ amount = 100
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_qjybl")
 draw_pass_1 = SubResource("BoxMesh_pwr14")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="." unique_id=623682329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69, 1.0004997, -167.5)
+use_collision = true
+size = Vector3(2, 22, 7)
+material = SubResource("ShaderMaterial_l4avf")
