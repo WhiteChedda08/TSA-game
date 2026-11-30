@@ -4,16 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://dy0w5lbkmuylh" path="res://godot-prototype-texture/PNG/checker_512x512/checker_black_512x512.png" id="1_mel50"]
 [ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="2_mel50"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_p1qhe"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mel50"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.09861258, 0.07531121, 0.31965676, 1)
+ground_bottom_color = Color(0.093205504, 0, 0.97738224, 1)
+ground_horizon_color = Color(0.09861258, 0.07531121, 0.31965676, 1)
 
-[sub_resource type="Sky" id="Sky_pqo76"]
-sky_material = SubResource("ProceduralSkyMaterial_p1qhe")
+[sub_resource type="Sky" id="Sky_p1qhe"]
+sky_material = SubResource("ProceduralSkyMaterial_mel50")
 
-[sub_resource type="Environment" id="Environment_wmkmj"]
+[sub_resource type="Environment" id="Environment_pqo76"]
 background_mode = 2
-sky = SubResource("Sky_pqo76")
+sky = SubResource("Sky_p1qhe")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p1qhe"]
@@ -30,12 +32,12 @@ height = 1.2
 
 [node name="Node3D" type="Node3D" unique_id=2034682933]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1897102720]
-environment = SubResource("Environment_wmkmj")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=412348804]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=54437274]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81827233]
+environment = SubResource("Environment_pqo76")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1833403246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49949998, -6)
@@ -179,25 +181,25 @@ size = Vector3(1, 6, 9)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="." unique_id=966901379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, -0.49949998, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, -0.49949998, -168)
 use_collision = true
-size = Vector3(13, 1, 6)
+size = Vector3(17, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="." unique_id=1345337324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2.0062122, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.0062122, -168)
 use_collision = true
 size = Vector3(6, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="." unique_id=1061938310]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1.5005, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0.50049996, -168)
 use_collision = true
 size = Vector3(6, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=1289385290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 3.5005, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 2.5005, -168)
 use_collision = true
 size = Vector3(8, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
@@ -210,19 +212,19 @@ size = Vector3(105, 1, 133)
 material = SubResource("StandardMaterial3D_84v8o")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=95968100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.5, -7.4995003, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -7.4995003, -168)
 use_collision = true
-size = Vector3(13, 1, 6)
+size = Vector3(14, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="." unique_id=287676275]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.5, -9.4995, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.5, -9.4995, -168)
 use_collision = true
 size = Vector3(13, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="." unique_id=1525772148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, -4.993788, -168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -4.993788, -168)
 use_collision = true
 size = Vector3(6, 1, 6)
 material = SubResource("StandardMaterial3D_p1qhe")
@@ -246,7 +248,85 @@ size = Vector3(1, 6, 15)
 material = SubResource("StandardMaterial3D_p1qhe")
 
 [node name="CSGBox3D29" type="CSGBox3D" parent="." unique_id=1921722401]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, -7.4995003, -128)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -7.4995003, -123.5)
 use_collision = true
-size = Vector3(13, 1, 6)
+size = Vector3(6, 1, 15)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="." unique_id=1493762985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -4.993788, -123)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="." unique_id=449652660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, -4.9995003, -110.5)
+use_collision = true
+size = Vector3(1, 6, 9)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="." unique_id=542774957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -5.4995003, -98)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="." unique_id=1581728899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, -4.4995003, -100)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="." unique_id=1038580604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, -3.4995003, -113)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="." unique_id=115344196]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -53, 0.00049972534, -116.5)
+use_collision = true
+size = Vector3(1, 6, 10)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="." unique_id=664732388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, -3.4995003, -113)
+use_collision = true
+size = Vector3(16, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="." unique_id=1250492279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, -0.99378777, -113)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="." unique_id=1903544104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.5, -3.4995003, -113)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="." unique_id=574256799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, -3.4995003, -113)
+use_collision = true
+size = Vector3(20, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="." unique_id=377991968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, -0.99378777, -113)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="." unique_id=936412171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.5, -1.4995003, -115.5)
+use_collision = true
+size = Vector3(1, 5, 1)
+material = SubResource("StandardMaterial3D_p1qhe")
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="." unique_id=1508933845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.5, -1.4995003, -110.5)
+use_collision = true
+size = Vector3(1, 5, 1)
 material = SubResource("StandardMaterial3D_p1qhe")
