@@ -4,19 +4,25 @@
 [ext_resource type="Texture2D" uid="uid://dy0w5lbkmuylh" path="res://godot-prototype-texture/PNG/checker_512x512/checker_black_512x512.png" id="1_mel50"]
 [ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="2_mel50"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mel50"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sle3t"]
 sky_top_color = Color(0, 0, 0, 1)
-sky_horizon_color = Color(0.09861258, 0.07531121, 0.31965676, 1)
-ground_bottom_color = Color(0.093205504, 0, 0.97738224, 1)
-ground_horizon_color = Color(0.09861258, 0.07531121, 0.31965676, 1)
+sky_horizon_color = Color(0.14203645, 0.093831226, 0.3418056, 1)
+ground_bottom_color = Color(0.1928209, 0, 0.9918975, 1)
+ground_horizon_color = Color(0.14203645, 0.093831226, 0.3418056, 1)
 
-[sub_resource type="Sky" id="Sky_p1qhe"]
-sky_material = SubResource("ProceduralSkyMaterial_mel50")
+[sub_resource type="Sky" id="Sky_bghhw"]
+sky_material = SubResource("ProceduralSkyMaterial_sle3t")
 
-[sub_resource type="Environment" id="Environment_pqo76"]
+[sub_resource type="Environment" id="Environment_fqc2p"]
 background_mode = 2
-sky = SubResource("Sky_p1qhe")
+sky = SubResource("Sky_bghhw")
 glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0, 0.44074968, 0.16506365, 1)
+fog_light_energy = 0.49
+fog_density = 1.0
+fog_sky_affect = 0.504
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p1qhe"]
 albedo_texture = ExtResource("1_mel50")
@@ -32,12 +38,13 @@ height = 1.2
 
 [node name="Node3D" type="Node3D" unique_id=2034682933]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1326681905]
+environment = SubResource("Environment_fqc2p")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=54437274]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_volumetric_fog_energy = 0.0
 shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81827233]
-environment = SubResource("Environment_pqo76")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1833403246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49949998, -6)
