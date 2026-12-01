@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbh3md50tyk8h" path="res://menu.gd" id="1_4hy44"]
 [ext_resource type="Texture2D" uid="uid://k5llmu8nu1qc" path="res://blue_nebulae_1.png" id="2_4hy44"]
-[ext_resource type="AudioStream" uid="uid://ft1fcqm272s8" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/5. Beyond the Star Gate (Loop).mp3" id="3_ytr4m"]
+[ext_resource type="AudioStream" uid="uid://ft1fcqm272s8" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/Grid.mp3" id="3_ytr4m"]
 [ext_resource type="AudioStream" uid="uid://dq8r4lumo5und" path="res://Loops/nebula_pad_aurora.ogg" id="4_ecwwl"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mae5d"]
