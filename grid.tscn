@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cj7slirpwl27c" path="res://scripts/character_body_3d.gd" id="1_84v8o"]
 [ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="2_mel50"]
+[ext_resource type="AudioStream" uid="uid://hh71ti4ihgal" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/15. Collapse of the Core (Loop).mp3" id="4_fqc2p"]
 [ext_resource type="Shader" uid="uid://b0o7s7qjsw0k5" path="res://Grid.gdshader" id="4_p1qhe"]
-[ext_resource type="AudioStream" uid="uid://ft1fcqm272s8" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/Grid.mp3" id="4_pqo76"]
 [ext_resource type="Script" uid="uid://b2802qnmdbxgl" path="res://audio_stream_player_3d.gd" id="5_wmkmj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sle3t"]
@@ -99,6 +99,33 @@ emission_energy_multiplier = 11.02
 material = SubResource("StandardMaterial3D_fqc2p")
 size = Vector3(0.3, 0.3, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2qvd"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="Curve" id="Curve_05i0m"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rt67a"]
+curve = SubResource("Curve_05i0m")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r8ukp"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 1, 0)
+scale_curve = SubResource("CurveTexture_rt67a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4fat2"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0p4s"]
+material = SubResource("StandardMaterial3D_4fat2")
+size = Vector3(0.25, 0.25, 0.25)
+
 [node name="Node3D" type="Node3D" unique_id=2034682933]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1326681905]
@@ -116,6 +143,7 @@ size = Vector3(6, 1, 14)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1894370945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 script = ExtResource("1_84v8o")
 
 [node name="Standing_collision" type="CollisionShape3D" parent="player" unique_id=794150394]
@@ -417,14 +445,15 @@ size = Vector3(2, 22, 7)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D46" type="CSGBox3D" parent="." unique_id=1998901045]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.5, -11.4995, -63.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.5, -11.4995, -53)
 transparency = 0.98
 use_collision = true
-size = Vector3(154, 1, 87)
+size = Vector3(154, 1, 108)
 material = SubResource("StandardMaterial3D_84v8o")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=724667931]
-stream = ExtResource("4_pqo76")
+stream = ExtResource("4_fqc2p")
+attenuation_model = 3
 script = ExtResource("5_wmkmj")
 
 [node name="CSGBox3D47" type="CSGBox3D" parent="." unique_id=2035748579]
@@ -13402,3 +13431,68 @@ transparency = 0.98
 use_collision = true
 size = Vector3(6.8, 10, 7)
 material = SubResource("ShaderMaterial_pqo76")
+
+[node name="CSGBox3D1900" type="CSGBox3D" parent="." unique_id=49334059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -1.2000008)
+use_collision = true
+size = Vector3(2.9, 1, 3)
+material = SubResource("StandardMaterial3D_g2qvd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CSGBox3D1900" unique_id=1935404941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40000004, 0)
+amount = 15
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r8ukp")
+draw_pass_1 = SubResource("BoxMesh_b0p4s")
+
+[node name="CSGBox3D1901" type="CSGBox3D" parent="." unique_id=76863969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -20.2)
+use_collision = true
+size = Vector3(2.9, 1, 3)
+material = SubResource("StandardMaterial3D_g2qvd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CSGBox3D1901" unique_id=309420861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40000004, 0)
+amount = 15
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r8ukp")
+draw_pass_1 = SubResource("BoxMesh_b0p4s")
+
+[node name="CSGBox3D1902" type="CSGBox3D" parent="." unique_id=601163185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -40)
+use_collision = true
+size = Vector3(2.9, 1, 3)
+material = SubResource("StandardMaterial3D_g2qvd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CSGBox3D1902" unique_id=968525212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40000004, 0)
+amount = 15
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r8ukp")
+draw_pass_1 = SubResource("BoxMesh_b0p4s")
+
+[node name="CSGBox3D1903" type="CSGBox3D" parent="." unique_id=563049862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -77.5)
+use_collision = true
+size = Vector3(2.9, 1, 3)
+material = SubResource("StandardMaterial3D_g2qvd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CSGBox3D1903" unique_id=706684636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40000004, 0)
+amount = 15
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r8ukp")
+draw_pass_1 = SubResource("BoxMesh_b0p4s")
+
+[node name="CSGBox3D1904" type="CSGBox3D" parent="." unique_id=1337936826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -107.5)
+use_collision = true
+size = Vector3(2.9, 1, 3)
+material = SubResource("StandardMaterial3D_g2qvd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="CSGBox3D1904" unique_id=29588832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40000004, 0)
+amount = 15
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_r8ukp")
+draw_pass_1 = SubResource("BoxMesh_b0p4s")
