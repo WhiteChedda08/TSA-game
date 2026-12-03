@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0y5r0ac6ongj"
+uid="uid://bbieadk1fnr7p"
 path.s3tc="res://.godot/imported/Cardboard_BlueStickerDiffuse.png-581abaf04b1bc7c6d62997f041bb84c6.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "5b28c12ea9e5e791e8aade9c9f57baac"
 }
 
 [deps]

@@ -26,35 +26,58 @@ extends CharacterBody3D
 const minimum_speed = 2.0
 const maximum_speed = 100.0 #this is the true max speed, cool stuff can increase it maybe
 var speed
+var floor_time = 0
 var current_speed = 0.0
 var acceleration = 25.0
+var dash_velocity = 20
+var dash_debounce = 0
+var dash_cooldown = 0.4
+const dash_decel = 50
 const CROUCH_SPEED = 3.0
 const WALK_SPEED = 5.0
 const SPRINT_SPEED = 8.0
 const JUMP_VELOCITY = 4.5
 const SENS = (1.0) / 500
 var CROUCHING_DEBTH = -0.5
-var free_look_tilt_amount = 5
-var direction = Vector3.ZERO
 var head_position = Vector3.ZERO
+var ignore_gravity = false
 # States
 var walking = false
 var sprinting = false
 var crouching = false
-var free_looking = false
 var sliding = false
 var idle = true
 var jumping = false
-
+#MOVEMENT STUFF
+var air_fuel = 100
+var air_max = 100
+var air_min = 0
+var air_regen = 150
+var air_regen_passive = 0
+const air_ground_floor_time = 0.2
+var air_cost = {
+	jump = 30,
+	dash = 30
+}
 # Slide vars
-var slide_timer = 0.0
-var slide_timer_max = 1.0
 var slide_vector = Vector3.ZERO
 var slide_speed = 13.0
 
 # Double jump vars
-const POSSIBLE_JUMPS = 1
+const POSSIBLE_JUMPS = 10
 var currentJumpCount = 0
+
+#camera
+var camera_position = {
+	crouch_offset = {
+		position = Vector3.ZERO,
+		rotation = Vector3.ZERO,
+	},
+	headbob_offset = {
+		position = Vector3.ZERO,
+		rotation = Vector3.ZERO,
+	}
+}
 
 # Head bob variables
 const headbob_vars = {
@@ -90,12 +113,17 @@ var external_motion = {
 	wallrun = {
 		local = Vector3.ZERO,
 		global = Vector3.ZERO
+	},
+	dash = {
+		local = Vector3.ZERO,
+		global = Vector3.ZERO
 	}
 }
 var friction = {
 	floor = 40.0, #speed reduction when on ground
 	air = 8.0, #speed reduction when in the air 
 }
+
 #wallrunning
 const max_wallrun = 50
 var current_wallrun = 0
@@ -128,12 +156,9 @@ func _ready():
 # Move Camera
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
-		if free_looking:
-			nek.rotate_y(-event.relative.x * SENS)
-		else:
-			head.rotate_y(-event.relative.x * SENS)
-			camera.rotate_x(-event.relative.y * SENS)
-			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))	
+		head.rotate_y(-event.relative.x * SENS)
+		camera.rotate_x(-event.relative.y * SENS)
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))	
 
 func _input(event):
 	if event is InputEventKey: #on press
@@ -141,6 +166,8 @@ func _input(event):
 			held_keys[event.keycode] = true
 			if event.keycode == game.settings.keybinds.jump:
 				on_jump()
+			if event.keycode == game.settings.keybinds.dash:
+				on_dash()
 		else:
 			held_keys[event.keycode] = false
 			if event.keycode == game.settings.keybinds.crouch:
@@ -155,20 +182,6 @@ func get_movement_type() -> String:
 		return "crouching"
 	return "walking"
 	
-func free_look(delta:float):
-	if Input.is_action_pressed("free_look") || sliding:
-		free_looking = true
-
-		nek.rotation.y = clamp(nek.rotation.y, deg_to_rad(-120), deg_to_rad(120))
-		if sliding:
-			eyes.rotation.z =  lerp(eyes.rotation.z, -deg_to_rad(6.5), delta * 7.0)
-		else: 
-			eyes.rotation.z =  -deg_to_rad(nek.rotation.y * free_look_tilt_amount)
-	else: 
-		free_looking = false
-		nek.rotation.y = lerp(nek.rotation.y,0.0, delta * 6.0)
-		eyes.rotation.z = lerp(camera.rotation.y,0.0, delta * 6.0)
-	
 #do spongbob
 func headbob(delta:float, input_dir:Vector2):
 	var movement_type = get_movement_type()
@@ -180,13 +193,7 @@ func headbob(delta:float, input_dir:Vector2):
 	if is_on_floor() && !sliding && input_dir != Vector2.ZERO:
 		final_headbob_location.y = head_bobbing_vector.y * (head_bobbing_current_intensity / 2.0)
 		final_headbob_location.x = head_bobbing_vector.x * head_bobbing_current_intensity
-	eyes.position.y = lerp(eyes.position.y, final_headbob_location.y, delta * 10.0)
-	eyes.position.x = lerp(eyes.position.x, final_headbob_location.x, delta * 10.0)
-
-func exit_slide():
-	sliding = false
-	free_looking = false
-	slide_vector = Vector3.ZERO
+	camera_position.headbob_offset.position = Vector3(final_headbob_location.x, final_headbob_location.y, 0)	
 
 func get_current_input_direction()->Vector2:
 	var vec = Vector2()
@@ -208,9 +215,7 @@ func set_movement_state(delta:float, input_dir:Vector2):
 		# Slide begin logic
 		if sprinting && input_dir != Vector2.ZERO && is_on_floor():
 			sliding = true
-			free_looking = true
-			slide_timer = slide_timer_max
-			slide_speed = velocity.length()
+			slide_speed = velocity.length() * 1.05 + 2
 			slide_vector = (head.global_transform.basis *  Vector3(input_dir.x, 0, input_dir.y)).normalized()
 		walking = false
 		sprinting = false
@@ -233,7 +238,19 @@ func set_movement_state(delta:float, input_dir:Vector2):
 			walking = true
 			sprinting = false
 			crouching = false
-
+func on_dash():
+	if air_fuel >= air_cost.dash and dash_debounce < 0:
+		dash(motion.direction.global)
+		dash_debounce = dash_cooldown
+		air_fuel -= air_cost.dash
+func dash(dir:Vector3=Vector3.ZERO, local:bool=false):
+	if dir == Vector3.ZERO:
+		dir = Vector3(0,0,-1)
+	if local:
+		external_motion.dash.local = dir * dash_velocity
+	else:
+		external_motion.dash.global = dir * dash_velocity
+		
 func jump(vector=Vector3.ZERO):
 	motion.velocity.global.y = JUMP_VELOCITY
 	motion.velocity.global += vector
@@ -257,10 +274,14 @@ func on_jump():
 	else:
 		if is_on_floor():
 			jump()
-		elif currentJumpCount < POSSIBLE_JUMPS:
+		elif currentJumpCount < POSSIBLE_JUMPS and air_fuel > air_cost.jump:
 			jump()
+			air_fuel -= air_cost.jump
 			currentJumpCount += 1
-	
+func exit_slide():
+	sliding = false
+	slide_vector = Vector3.ZERO	
+
 func usable_raycast(ray:RayCast3D):
 	var b = ray.get_collider()
 	if b:
@@ -292,10 +313,29 @@ func wall_run():
 			external_motion.wallrun.global = norm * -5 * Vector3(1,0,1)
 	else:
 		external_motion.wallrun.global = Vector3.ZERO
+		
+func tick_air(delta:float):
+	air_fuel += delta * (air_regen_passive + (air_regen * (clamp(floor_time, 0, air_ground_floor_time)/air_ground_floor_time))) 
+	air_fuel = clamp(air_fuel, air_min, air_max)
+	print(air_fuel)
+		
+func _process(delta: float) -> void:
+	#setting camera
+	var final_camera_position = Vector3.ZERO
+	var final_camera_rotation = Vector3.ZERO
+	
+	for k in camera_position.keys():
+		final_camera_position += camera_position[k].position
+		final_camera_rotation += camera_position[k].rotation
+	
+	eyes.position = lerp(eyes.position, final_camera_position, delta * 10.0)
+	eyes.rotation = lerp(eyes.rotation, final_camera_rotation, delta * 10.0)
+	
 func _physics_process(delta: float) -> void:
 	var gravity = get_gravity()
 	#subtract all deltatimes here
 	coyote_time_delta -= delta
+	dash_debounce -= delta
 	# Getting movement direction
 	var input_dir := get_current_input_direction()
 	if in_wallrun:
@@ -304,14 +344,16 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		currentJumpCount = 0
 		current_wallrun = 0
+		floor_time += delta
 		coyote_time_delta = coyote_time_value
 		motion.velocity.global.y = max(motion.velocity.global.y, 0)
 	else:
+		floor_time = 0
 		motion.velocity.global += gravity * delta
-		
+	
+	tick_air(delta)
 	wall_run()
 	set_movement_state(delta, input_dir)
-	free_look(delta)
 	headbob(delta, input_dir)
 	
 	#accelerate when input keys are pressed, adjusted to the target speed
@@ -336,17 +378,23 @@ func _physics_process(delta: float) -> void:
 	else:
 		motion.velocity.local.x = move_toward(motion.velocity.local.x, 0, reduction)
 		motion.velocity.local.z = move_toward(motion.velocity.local.z, 0, reduction)
-		
+	external_motion.dash.local = external_motion.dash.local.normalized() * max(0, external_motion.dash.local.length() - (delta * dash_decel))
+	external_motion.dash.global = external_motion.dash.global.normalized() * max(0, external_motion.dash.global.length() - (delta * dash_decel))
+
 	#basically velocity is now divided into a global and local component
 	#global velocity will move relative to world, and local relative to the player
 	#no regular movement if sliding
 	external_motion.slide.global = slide_vector * slide_speed
-	slide_speed = max(slide_speed - friction.floor * 0.1 * delta,0)
+	slide_speed = max(slide_speed - (friction.floor * 0.1) * delta,0)
 	var local_mult = 1
 	if sliding:
 		local_mult = 0
 	#the velocity components are now added together
-	velocity = motion.velocity.global + head.transform.basis * motion.velocity.local
+	velocity = motion.velocity.global + head.transform.basis * (motion.velocity.local * local_mult)
+	
+	if (external_motion.dash.global.length() > 1):
+		motion.velocity.global.y = 0
+	
 	for m in external_motion.keys():
 		velocity += external_motion[m].global
 		velocity += head.transform.basis * external_motion[m].local
