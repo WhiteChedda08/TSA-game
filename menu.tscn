@@ -2,8 +2,59 @@
 
 [ext_resource type="Script" uid="uid://dbh3md50tyk8h" path="res://menu.gd" id="1_4hy44"]
 [ext_resource type="Texture2D" uid="uid://k5llmu8nu1qc" path="res://blue_nebulae_1.png" id="2_4hy44"]
-[ext_resource type="AudioStream" uid="uid://ft1fcqm272s8" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/Grid.mp3" id="3_ytr4m"]
+[ext_resource type="AudioStream" uid="uid://3emhyi4r3xxw" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/4. Lost Signal (Loop).mp3" id="3_ytr4m"]
 [ext_resource type="AudioStream" uid="uid://dq8r4lumo5und" path="res://Loops/nebula_pad_aurora.ogg" id="4_ecwwl"]
+[ext_resource type="Script" uid="uid://84c4doogffj7" path="res://play.gd" id="5_l48gv"]
+[ext_resource type="PackedScene" uid="uid://ciyr0kj6jn2c" path="res://3D_spaceships_pack/21.glb" id="5_ytr4m"]
+[ext_resource type="Script" uid="uid://dsilptvx7k5ad" path="res://quit.gd" id="6_ecwwl"]
+
+[sub_resource type="Animation" id="Animation_4hy44"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Camera3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.014858228, -0.71042854, 0.0150055755, 0.70345247)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../AuxScene2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 30, 2.7, -14.6)
+
+[sub_resource type="Animation" id="Animation_ytr4m"]
+resource_name = "Turn"
+length = 40.0
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Camera3D")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 0.07272006, -0.695474, 0.080022775, 0.710369, 10, 1, 0.108005494, 0.010532349, 0.0051638065, 0.9940811, 20.033333, 1, 0.0800228, 0.71036905, -0.07272005, 0.69547397, 29.933332, 1, 0.0051638107, 0.99408114, -0.108005494, -0.010532396, 40, 1, 0.07272006, -0.6954739, 0.08002277, 0.71036905)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../AuxScene2")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 30, 2.7, -14.6, 9.966666, 1, 26.5175, 2.7, -20.57, 20.033333, 1, 19.516352, 2.7, -14.683879, 29.9, 1, 26.6, 2.7, -7.700001, 40, 1, 30, 2.7, -14.6)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../AuxScene2")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.2588191, 0.9659258, -4.781358e-08, -3.4508552e-08, 9.966666, 1, -8.162857e-08, 0.9659258, 0.258819, -7.4347305e-08, 20.033333, 1, 0.25881898, 0.9659258, 9.20898e-09, -6.315523e-08, 29.9, 1, -1.5278028e-08, 0.96592575, -0.258819, -8.691578e-08, 39.933334, 1, -0.25881907, 0.96592575, -2.5289708e-09, -6.701193e-08)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l48gv"]
+_data = {
+&"RESET": SubResource("Animation_4hy44"),
+&"Turn": SubResource("Animation_ytr4m")
+}
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_mae5d"]
 panorama = ExtResource("2_4hy44")
@@ -14,10 +65,19 @@ sky_material = SubResource("PanoramaSkyMaterial_mae5d")
 [sub_resource type="Environment" id="Environment_kk3ma"]
 background_mode = 2
 sky = SubResource("Sky_ouk20")
-glow_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.06192346, 0.071645446, 0.08677352, 1)
+fog_light_energy = 1.08
+fog_density = 1.0
+fog_sky_affect = 0.593
 
 [node name="menu" type="Node3D" unique_id=691069430]
 script = ExtResource("1_4hy44")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=425761831]
+root_node = NodePath("../Play")
+libraries/ = SubResource("AnimationLibrary_l48gv")
+speed_scale = 0.5
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=494675518]
 environment = SubResource("Environment_kk3ma")
@@ -27,7 +87,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=637972465]
-transform = Transform3D(-0.009867671, -0.042222835, -0.9990595, 0, 0.99910814, -0.04222489, 0.9999513, -0.00041666132, -0.00985887, 26.485678, 2.644772, -14.423228)
+transform = Transform3D(-0.009867791, -0.04222284, -0.9990594, -1.8626454e-09, 0.99910825, -0.042224888, 0.9999514, -0.00041666455, -0.009858988, 26.485678, 2.644772, -14.423228)
 fov = 43.9
 near = 0.001
 far = 4003.8
@@ -39,3 +99,90 @@ volume_db = 17.944
 [node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=272893479]
 stream = ExtResource("4_ecwwl")
 volume_db = -2.99
+
+[node name="Play" type="Button" parent="." unique_id=1912117018]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -21.5
+offset_right = 56.0
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Play"
+script = ExtResource("5_l48gv")
+
+[node name="Options" type="Button" parent="." unique_id=97309181]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = 30.0
+offset_right = 56.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Options"
+
+[node name="Quit" type="Button" parent="." unique_id=466449545]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = 82.0
+offset_right = 56.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Quit
+"
+script = ExtResource("6_ecwwl")
+
+[node name="AuxScene2" parent="." unique_id=1785516534 instance=ExtResource("5_ytr4m")]
+transform = Transform3D(-0.8660253, -0.50000006, -1.5099575e-07, -0.5000001, 0.8660252, -1.1023166e-07, 1.8588206e-07, -1.9965524e-08, -0.99999964, 30, 2.7, -14.6)
+
+[node name="StarRunner" type="Label" parent="." unique_id=111349860]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0
+offset_top = -115.0
+offset_right = 326.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 70
+text = "StarRunner: XX35
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Demo" type="Label" parent="." unique_id=769100027]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -291.0
+offset_top = -116.0
+offset_right = 244.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Demo
+"
+
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
+[connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]
