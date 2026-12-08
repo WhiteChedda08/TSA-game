@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://d0x5n6ya33iss"]
+
+[ext_resource type="Script" uid="uid://cs4w1rv53lt3" path="res://start_fall.gd" id="1_hri67"]
+[ext_resource type="Texture2D" uid="uid://k5llmu8nu1qc" path="res://blue_nebulae_1.png" id="1_i7nig"]
+[ext_resource type="PackedScene" uid="uid://ciyr0kj6jn2c" path="res://3D_spaceships_pack/21.glb" id="2_hri67"]
+[ext_resource type="AudioStream" uid="uid://3emhyi4r3xxw" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/4. Lost Signal (Loop).mp3" id="4_3entq"]
+[ext_resource type="AudioStream" uid="uid://d2oft281107p7" path="res://Loops/ship_engine_room.ogg" id="5_8qcr1"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hri67"]
+panorama = ExtResource("1_i7nig")
+
+[sub_resource type="Sky" id="Sky_r0lcn"]
+sky_material = SubResource("PanoramaSkyMaterial_hri67")
+
+[sub_resource type="Environment" id="Environment_i7nig"]
+background_mode = 2
+sky = SubResource("Sky_r0lcn")
+glow_enabled = true
+
+[sub_resource type="Animation" id="Animation_hri67"]
+resource_name = "CrashLanding"
+length = 30.0
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AuxScene2")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -3.7, 0, -64.4, 1.0333333, 1, -3.7, 0, -58.4, 1.8666667, 1, -3.7, 0, -53.4, 2.6666667, 1, -3.7, 0, -52.4, 3.0666666, 1, -3.7, 0, -49.4, 4.0666666, 1, -3.7, 0, -44.4, 5.1666665, 1, -3.7, 0, -39.4, 6.4666667, 1, -3.7, 0, -34.4, 7.866667, 1, -3.7, 0, -18.400002, 9.1, 1, 1.3, -5, -23.440878, 10.333333, 1, 7.3, -10, -27.440878, 11.433333, 1, 12.3, -16, -28.440878, 12.466666, 1, 13.3, -19, -28.440878)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0.033333335, 1, -2.1, 0.8, -53, 2.1333334, 1, -2.1, -0.06766178, -51.26468, 2.4, 1, -2.1, -0.1863889, -51.02722, 2.6666667, 1, -2.1, -0.19999999, -51, 3.0333333, 1, -2.1, -0.19999999, -51, 3.4333334, 1, -2.1, -0.19999999, -51, 3.8666666, 1, -2.1, -0.19999999, -51, 7.9, 1, -2.1, -0.19999999, -51)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0, 0.6087614, 0, 0.7933534, 1.9, 1, 0, 0.49999997, 0, 0.8660254, 2.1333334, 1, 0, 0.4488616, 0, 0.8936013, 2.3666666, 1, 0, 0.42300004, 0, 0.90612966, 2.6666667, 1, 0, 0.49999997, 0, 0.8660254, 3, 1, 0, 0.9238795, 0, 0.38268346, 3.4, 1, 0.00044611382, 0.9984275, 0.00016174662, 0.056055363, 3.9333334, 1, 0.0033407963, 0.99679786, 0.0012112623, -0.07988329, 7.9, 1, 0.3570485, 0.79672825, 0.12945352, -0.4700876)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AuxScene2")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1.0333333, 1, 0, 0, -0.13052619, 0.9914448, 1.9, 1, 0.07945929, -0.10355339, -0.60355335, 0.7865661, 2.6666667, 1, -0.25485778, 0.25008497, 0.82061607, -0.44619963, 3.0333333, 1, -0.6830127, 0.18301271, 0.7071067, -1.580507e-07, 4.0666666, 1, -0.54187065, -0.28526545, 0.67239654, 0.41579175, 5.0333333, 1, 0.7193586, 0.5019051, -0.13611266, 0.4605298, 6.5666666, 1, 0.384073, -0.1931524, -0.29919475, 0.8518583, 7.866667, 1, 0.6873066, -0.48142394, 0.47907704, 0.257538)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Planet")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 16, -20, -30)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Planet")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/6/type = "scale_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AuxScene2")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 1.106106, 1.0946761, 0.974792, 9.1, 1, 0.79636586, 0.72321326, 0.8795351, 10.333333, 1, 0.63709265, 0.57857054, 0.703628, 11.466666, 1, 0.63709265, 0.5785706, 0.7036279, 12.466666, 1, 0.44596478, 0.40499938, 0.42217672)
+
+[sub_resource type="Animation" id="Animation_3entq"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AuxScene2")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, -3.7, 0, -49.42311)
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -2.1, -0.1891717, -51.021656)
+tracks/2/type = "position_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Planet")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 16, -20, -30)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3entq"]
+_data = {
+&"CrashLanding": SubResource("Animation_hri67"),
+&"RESET": SubResource("Animation_3entq")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7nig"]
+albedo_color = Color(1.8770993e-06, 0.425449, 0.48233503, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hri67"]
+albedo_color = Color(0.032652535, 0.23848754, 0, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1071466258]
+script = ExtResource("1_hri67")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=108479118]
+transform = Transform3D(-0.8660254, 0.4330128, 0.24999999, 0, -0.49999994, 0.86602545, -0.5000001, -0.75, -0.4330126, 6.5433846, -13.0588455, -39.89991)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2119255950]
+environment = SubResource("Environment_i7nig")
+
+[node name="AuxScene2" parent="." unique_id=1785516534 instance=ExtResource("2_hri67")]
+transform = Transform3D(0.06337449, -0.75178343, 0.32090604, -0.30738604, -0.31118718, -0.66831064, 0.77353305, -0.07229242, -0.32212088, -3.7, 0, -49.42311)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2029642711]
+transform = Transform3D(-0.30306834, 0.6906502, -0.6566216, 0.44723216, 0.7115163, 0.5419667, 0.84150636, -0.12940937, -0.524519, -2.1, -0.1891717, -51.021656)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=11174269]
+libraries/ = SubResource("AnimationLibrary_3entq")
+speed_scale = 1.5
+
+[node name="Planet" type="CSGBox3D" parent="." unique_id=1793736039]
+transform = Transform3D(4.680001, 0, 0, 0, 4.5540004, 0, 0, 0, 4.949997, 16, -20, -30)
+material = SubResource("StandardMaterial3D_i7nig")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Planet" unique_id=1673162991]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, -0.10000047, -0.1500001, -0.10000086)
+size = Vector3(0.6, 0.5, 1)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Planet" unique_id=221138949]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 0.19999968, 0.24999976, -0.14999962)
+size = Vector3(0.4, 0.3, 0.90000004)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Planet" unique_id=2041743963]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 0.29999977, 0.049999714, 0.19999886)
+size = Vector3(0.6, 0.5, 0.4)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Planet" unique_id=2005116807]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 0.2999997, -0.049999952, -0.10000086)
+size = Vector3(0.6, 0.3, 0.4)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Planet" unique_id=1113227053]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, -0.3000001, 0.14999986, 0)
+size = Vector3(0.6, 0.5, 0.4)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Planet" unique_id=1941148212]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, -0.3000001, 0, 0.05000019)
+size = Vector3(0.6, 0.2, 0.5)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Planet" unique_id=917885006]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, -0.3000001, -0.10000014, 0)
+size = Vector3(0.6, 0.4, 0.2)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Planet" unique_id=1863626667]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.049999714, 0.39999962)
+size = Vector3(0.6, 0.5, 0.4)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Planet" unique_id=791535777]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.34999967, 0.09999943)
+size = Vector3(0.6, 0.5, 0.4)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Planet" unique_id=2115113954]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 1, 0.14999987, 0.34999967, 0)
+size = Vector3(0.3, 0.5, 0.6)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Planet" unique_id=877742566]
+transform = Transform3D(0.99999994, 0, 1.4210855e-14, 0, 1, 0, 0, 0, 0.90909094, -0.30000004, -0.4000001, 0.41235924)
+size = Vector3(0.6, 0.4, 0.3)
+material = SubResource("StandardMaterial3D_hri67")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=93946146]
+stream = ExtResource("4_3entq")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=219344323]
+stream = ExtResource("5_8qcr1")
