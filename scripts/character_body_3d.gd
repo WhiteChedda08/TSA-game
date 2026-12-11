@@ -245,7 +245,7 @@ func on_dash():
 		air_fuel -= air_cost.dash
 func dash(dir:Vector3=Vector3.ZERO, local:bool=false):
 	if dir == Vector3.ZERO:
-		dir = Vector3(0,0,-1)
+		dir = head.transform.basis * Vector3(0,0,-1)
 	if local:
 		external_motion.dash.local = dir * dash_velocity
 	else:

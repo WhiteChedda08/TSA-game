@@ -3,7 +3,7 @@ version=1
 
 [launcher]
 version=1.13.0
-project_name="TSA Demo 10/15/2026"
+project_name="Parkour Test"
 
 [editor]
 channel=official
