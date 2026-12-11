@@ -15,7 +15,7 @@ warnings/check_invalid_track_paths=false
 [application]
 
 config/name="Parkour Test"
-run/main_scene="uid://cvmfoa5lngnhu"
+run/main_scene="uid://dq5yf0gjs43qa"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
