@@ -14,14 +14,14 @@ tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("../Camera3D")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = PackedFloat32Array(0, 1, 0.014858228, -0.71042854, 0.0150055755, 0.70345247)
 tracks/1/type = "position_3d"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("../AuxScene2")
-tracks/1/interp = 1
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = PackedFloat32Array(0, 1, 30, 2.7, -14.6)
 
@@ -149,7 +149,7 @@ text = "Quit
 script = ExtResource("6_ecwwl")
 
 [node name="AuxScene2" parent="." unique_id=1785516534 instance=ExtResource("5_ytr4m")]
-transform = Transform3D(-0.8660253, -0.5, -1.5099575e-07, -0.5000001, 0.86602515, -1.1023167e-07, 1.8588207e-07, -1.996553e-08, -0.99999964, 30, 2.7, -14.6)
+transform = Transform3D(1, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999964, 30, 2.7, -14.6)
 
 [node name="StarRunner" type="Label" parent="." unique_id=111349860]
 anchors_preset = 8
