@@ -4,6 +4,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	emit_signal("_lock_camera", true)
 	animation_player.play("WakeUp")
 
 

@@ -1,5 +1,5 @@
 extends CharacterBody3D
-
+signal _lock_camera(locking:bool)
 # Player pivots
 @onready var nek: Node3D = $nek
 @onready var head: Node3D = $nek/head
@@ -42,6 +42,7 @@ var CROUCHING_DEBTH = -0.5
 var head_position = Vector3.ZERO
 var ignore_gravity = false
 # States
+var cam_locked = false
 var walking = false
 var sprinting = false
 var crouching = false
@@ -152,10 +153,11 @@ const FOV_CHANGE = 1.5
 # Eliminate Mouse
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	_lock_camera.connect(lock_camera)
 	head_position = head.position
 # Move Camera
 func _unhandled_input(event):
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion && !cam_locked:
 		head.rotate_y(-event.relative.x * SENS)
 		camera.rotate_x(-event.relative.y * SENS)
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))	
@@ -403,3 +405,6 @@ func _physics_process(delta: float) -> void:
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	move_and_slide()
+
+func lock_camera(is_locking:bool):
+	cam_locked = is_locking

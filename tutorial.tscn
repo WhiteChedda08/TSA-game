@@ -36,6 +36,7 @@ fog_sky_affect = 0.149
 albedo_color = Color(0.4487121, 0.4487121, 0.4487121, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4stdf"]
+disable_ambient_light = true
 albedo_color = Color(0.0019423977, 0, 0.1479243, 1)
 roughness = 0.76
 normal_enabled = true
@@ -2573,7 +2574,7 @@ collision_mask = 3
 [node name="eyes" type="Node3D" parent="player/nek/head" unique_id=918970293]
 
 [node name="camera" type="Camera3D" parent="player/nek/head/eyes" unique_id=968939864]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1, -0.9000001, 1)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="Walk_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=535430902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3000002)
@@ -6194,9 +6195,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight" unique_id=1736226622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight" unique_id=1301227682]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6235,9 +6238,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight2" unique_id=977556156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight2" unique_id=1270821927]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6276,9 +6281,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight3" unique_id=1123281694]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight3" unique_id=1256546069]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6317,9 +6324,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight4" unique_id=2147278981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight4" unique_id=635346267]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6358,9 +6367,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight5" unique_id=1233430262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight5" unique_id=1798225996]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6399,9 +6410,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight6" unique_id=226830405]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight6" unique_id=1968770992]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6440,9 +6453,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight8" unique_id=745953217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight8" unique_id=2050358013]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6481,9 +6496,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight9" unique_id=1836685896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight9" unique_id=1493219200]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6522,9 +6539,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight10" unique_id=684217805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight10" unique_id=280867754]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6563,9 +6582,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight7" unique_id=736886604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight7" unique_id=1854784605]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6604,9 +6625,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight11" unique_id=472807492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight11" unique_id=73877989]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6645,9 +6668,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight12" unique_id=16427211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight12" unique_id=2112973953]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6686,9 +6711,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight13" unique_id=1485767365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight13" unique_id=1840537728]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6727,9 +6754,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight14" unique_id=376430612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight14" unique_id=618509664]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6768,9 +6797,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight17" unique_id=1761802181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight17" unique_id=385426121]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6809,9 +6840,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight18" unique_id=884792142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight18" unique_id=1686608451]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -6841,9 +6874,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight" unique_id=349246795]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight2" type="CSGCylinder3D" parent="." unique_id=1848122116]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 16.997389, 5.6191864, 22)
@@ -6855,9 +6891,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight2" unique_id=1790314730]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight3" type="CSGCylinder3D" parent="." unique_id=2004998390]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 20.997389, 5.6191864, 22)
@@ -6869,9 +6908,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight3" unique_id=1189195516]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight4" type="CSGCylinder3D" parent="." unique_id=2084206295]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 8.997389, 5.6191864, 22)
@@ -6883,9 +6925,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight4" unique_id=1376268226]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight5" type="CSGCylinder3D" parent="." unique_id=1066230810]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, -3.0026112, 5.6191864, 22)
@@ -6897,9 +6942,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight5" unique_id=823525130]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight6" type="CSGCylinder3D" parent="." unique_id=2052113831]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 0.99738884, 5.6191864, 22)
@@ -6911,9 +6959,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight6" unique_id=718712750]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight7" type="CSGCylinder3D" parent="." unique_id=1925036790]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 4.997389, 5.6191864, 22)
@@ -6925,9 +6976,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight7" unique_id=1628142441]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight8" type="CSGCylinder3D" parent="." unique_id=1188214457]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, -7.002611, 5.6191864, 22)
@@ -6939,9 +6993,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight8" unique_id=1114117713]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight9" type="CSGCylinder3D" parent="." unique_id=1070570588]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, -11.002611, 5.6191864, 22)
@@ -6953,9 +7010,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight9" unique_id=946480073]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight10" type="CSGCylinder3D" parent="." unique_id=1233410564]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, -15.002611, 5.6191864, 22)
@@ -6967,9 +7027,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight10" unique_id=763158385]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D36" type="CSGBox3D" parent="." unique_id=1625178698]
 transform = Transform3D(3, 0, 0, 0, 0.9259999, 0, 0, 0, 3.276, -3.0044055, 0.001991272, 19.999508)
@@ -7017,9 +7080,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight11" unique_id=1604869967]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight12" type="CSGCylinder3D" parent="." unique_id=1227255204]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 14.997389, 5.6191864, 18)
@@ -7031,9 +7097,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight12" unique_id=1506439871]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="FlatLight13" type="CSGCylinder3D" parent="." unique_id=1052483442]
 transform = Transform3D(0.7, 0, 0, 0, 0.14, 0, 0, 0, 0.7, 18.997389, 5.6191864, 18)
@@ -7045,9 +7114,12 @@ material = SubResource("StandardMaterial3D_12dxd")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FlatLight13" unique_id=2018892787]
 transform = Transform3D(1.4285715, 0, 0, 0, 7.142857, 0, 0, 0, 1.4285715, 0, -1.8282318, 0)
-light_energy = 0.279
-light_indirect_energy = 2.743
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
 light_specular = 4.223
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="Railing6" type="CSGCylinder3D" parent="." unique_id=1117906598]
 transform = Transform3D(-0.050000004, -0.025980761, 0, 0.08660255, -0.015000002, 0, 0, 0, 0.110000014, 9.187173, 4.7678447, 18.92042)
@@ -7325,9 +7397,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight15" unique_id=2075619712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight15" unique_id=1129547932]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -7366,9 +7440,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight16" unique_id=1633175892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight16" unique_id=1393271798]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -7407,9 +7483,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight19" unique_id=739707005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight19" unique_id=73537026]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
@@ -7448,9 +7526,11 @@ material = SubResource("StandardMaterial3D_0gmok")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HangingLight20" unique_id=1973846092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007897377, -0.02950573, 0.0013237)
-light_energy = 2.901
-omni_range = 15.837
-omni_attenuation = 0.604
+light_color = Color(0.9999984, 0.88855577, 0.75878245, 1)
+light_energy = 2.109
+shadow_enabled = true
+omni_range = 12.57
+omni_attenuation = 0.779
 
 [node name="CSGCylinder3D28" type="CSGBox3D" parent="HangingLight20" unique_id=1819263986]
 transform = Transform3D(-4.2161727e-09, 0, -0.11759998, 0, 0.04245, 0, 0.096454784, 0, -5.1404583e-09, -0.01321888, 0.8249445, 0.014389515)
