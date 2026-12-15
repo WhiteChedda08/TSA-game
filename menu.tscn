@@ -59,6 +59,7 @@ tracks/2/keys = {
 [sub_resource type="Animation" id="Animation_ytr4m"]
 resource_name = "Turn"
 length = 40.0
+loop_mode = 1
 tracks/0/type = "rotation_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -182,7 +183,7 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nrnbx")
 text = "Play"
@@ -203,7 +204,7 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nrnbx")
 text = "Options"
@@ -223,7 +224,7 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nrnbx")
 text = "Quit
@@ -231,34 +232,7 @@ text = "Quit
 script = ExtResource("6_ecwwl")
 
 [node name="AuxScene2" parent="." unique_id=1785516534 instance=ExtResource("5_ytr4m")]
-transform = Transform3D(-0.8660253, -0.5, -1.5099575e-07, -0.5000001, 0.86602515, -3.9573525e-08, 1.5055298e-07, 4.1226226e-08, -0.99999964, 30, 2.7, -14.6)
-
-[node name="StarRunner" type="Label" parent="." unique_id=2108197563]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = -78.0
-offset_right = 216.0
-offset_bottom = -55.0
-grow_vertical = 0
-scale = Vector2(3.1199987, 3.2800002)
-theme_override_fonts/font = ExtResource("8_kk3ma")
-text = "StarRunner: XX35"
-
-[node name="Demo" type="Label" parent="." unique_id=2013024631]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = -111.0
-offset_right = 216.0
-offset_bottom = -88.0
-grow_vertical = 0
-scale = Vector2(3.1199987, 3.2800002)
-theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 10
-text = "Pre-Alpha Demo"
+transform = Transform3D(-0.8660253, -0.5, -1.5099575e-07, -0.5000001, 0.86602515, -1.1023163e-07, 1.8588204e-07, -1.9965492e-08, -0.99999964, 30, 2.7, -14.6)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=973590694]
 offset_top = 3.0517578e-05
@@ -267,6 +241,24 @@ offset_bottom = 40.00003
 scale = Vector2(30.480003, 18.65147)
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="StarRunner" type="Label" parent="." unique_id=117231902]
+offset_left = 15.0
+offset_top = 574.0
+offset_right = 445.0
+offset_bottom = 644.0
+theme_override_fonts/font = ExtResource("8_kk3ma")
+theme_override_font_sizes/font_size = 49
+text = "StarRunner: XX35"
+
+[node name="Demo" type="Label" parent="." unique_id=2057889693]
+offset_left = 15.0
+offset_top = 544.0
+offset_right = 574.0
+offset_bottom = 614.0
+theme_override_fonts/font = ExtResource("8_kk3ma")
+theme_override_font_sizes/font_size = 34
+text = "Demo"
 
 [connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
 [connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]
