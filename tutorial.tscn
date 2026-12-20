@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://hiyg3s8yvyje" path="res://Loops/ship_engine_roomV3.ogg" id="19_53tq2"]
 [ext_resource type="Script" uid="uid://v4vwdkq5p21e" path="res://server_v_4.gd" id="20_4ods2"]
 [ext_resource type="AudioStream" uid="uid://bmupttpnw7q04" path="res://Loops/ship_engine_roomV4.ogg" id="21_0gmok"]
+[ext_resource type="Texture2D" uid="uid://gu4cmy6ueghm" path="res://tactical-ui-kit/svg/phosphor/hud/crosshair_heavy.svg" id="22_tfgte"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cd6k6"]
 panorama = ExtResource("1_vmw6g")
@@ -2474,7 +2475,7 @@ albedo_color = Color(0.28668356, 0.2866836, 0.28668356, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hr3tl"]
 albedo_color = Color(0.54896253, 0.5489626, 0.5489625, 1)
 
-[node name="tutorial" type="Node3D" unique_id=138930281]
+[node name="AnimationPlayer" type="Node3D" unique_id=138930281]
 script = ExtResource("1_4hjyh")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=316731058]
@@ -2599,7 +2600,7 @@ collision_mask = 3
 [node name="eyes" type="Node3D" parent="player/nek/head" unique_id=918970293]
 
 [node name="camera" type="Camera3D" parent="player/nek/head/eyes" unique_id=968939864]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1, -0.9000001, 1)
 
 [node name="Walk_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=535430902]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3000002)
@@ -9004,3 +9005,35 @@ mesh = SubResource("ArrayMesh_12dxd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cardboard_0316/Cardboard_029/StaticBody3D" unique_id=1932520707]
 shape = SubResource("ConcavePolygonShape3D_bsapx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=804498479]
+
+[node name="UserInterface" type="Control" parent="CanvasLayer" unique_id=1276014492]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/UserInterface" unique_id=224216537]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -47.0
+offset_right = 48.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UserInterface/CenterContainer" unique_id=315872939]
+layout_mode = 2
+texture = ExtResource("22_tfgte")

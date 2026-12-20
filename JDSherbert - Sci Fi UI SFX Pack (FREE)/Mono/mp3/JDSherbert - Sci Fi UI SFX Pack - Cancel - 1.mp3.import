@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cudq2jyoqouac"
+path="res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Cancel - 1.mp3-82ede604785fb8a5683b69eaf7128b8a.mp3str"
+
+[deps]
+
+source_file="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Cancel - 1.mp3"
+dest_files=["res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Cancel - 1.mp3-82ede604785fb8a5683b69eaf7128b8a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

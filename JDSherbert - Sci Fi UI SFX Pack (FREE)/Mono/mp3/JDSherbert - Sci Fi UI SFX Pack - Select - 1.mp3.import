@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ov50o1x1eqqq"
+path="res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Select - 1.mp3-5bf73ea5faed7560b3bbfa808edfb5c1.mp3str"
+
+[deps]
+
+source_file="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Select - 1.mp3"
+dest_files=["res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Select - 1.mp3-5bf73ea5faed7560b3bbfa808edfb5c1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

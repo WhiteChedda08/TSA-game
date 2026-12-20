@@ -6,6 +6,9 @@
 [ext_resource type="AudioStream" uid="uid://ft1fcqm272s8" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/Grid.mp3" id="4_8x24d"]
 [ext_resource type="Script" uid="uid://b2802qnmdbxgl" path="res://audio_stream_player_3d.gd" id="5_enba8"]
 [ext_resource type="Script" uid="uid://cocqaqek8q72k" path="res://GreenDoorOpen.gd" id="6_vv3k2"]
+[ext_resource type="Script" uid="uid://dh4tvjspbxtt3" path="res://BlueDoor.gd" id="7_8x24d"]
+[ext_resource type="Script" uid="uid://kxjijoskxkb7" path="res://PurpleDoor.gd" id="8_enba8"]
+[ext_resource type="AnimationLibrary" uid="uid://736566u4cerv" path="res://DoorAnimations.res" id="9_enba8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sle3t"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -162,102 +165,8 @@ emission_enabled = true
 emission = Color(0.88235295, 0, 0.99607843, 1)
 emission_energy_multiplier = 7.0
 
-[sub_resource type="Animation" id="Animation_enba8"]
-resource_name = "BlueDoorClose"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BlueDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0.033333335, 1, -7.5000005, -2.9995, -7.15, 1, 1, -7.5000005, 2.0005, -7.15)
-
-[sub_resource type="Animation" id="Animation_3508c"]
-resource_name = "BlueDoorOpen"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BlueDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0.033333335, 1, -7.5000005, 2.0005, -7.15, 1, 1, -7.5000005, -2.9995, -7.15)
-
-[sub_resource type="Animation" id="Animation_vv3k2"]
-resource_name = "GreenDoorClose"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GreenDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0.033333335, 1, 0.100000024, -2.9995, -7.15, 0.96666664, 1, 0.100000024, 2.0005, -7.15)
-
-[sub_resource type="Animation" id="Animation_y0cah"]
-resource_name = "GreenDoorOpen"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GreenDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.100000024, 2.0005, -7.15, 1, 1, 0.100000024, -2.9995, -7.15)
-
-[sub_resource type="Animation" id="Animation_yem64"]
-resource_name = "PurpleDoorClose"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PurpleDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 7.5, -3, -7.1, 1, 1, 7.5, 2, -7.1)
-
-[sub_resource type="Animation" id="Animation_yp02q"]
-resource_name = "PurpleDoorOpen"
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("PurpleDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 7.5, 2, -7.1, 1, 1, 7.5, -3.2000003, -7.1)
-
-[sub_resource type="Animation" id="Animation_8x24d"]
-length = 0.001
-tracks/0/type = "position_3d"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("GreenDoor")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = PackedFloat32Array(0, 1, 0.100000024, 2.0005, -7.15)
-tracks/1/type = "position_3d"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("BlueDoor")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = PackedFloat32Array(0, 1, -7.5000005, 2.0005, -7.15)
-tracks/2/type = "position_3d"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("PurpleDoor")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = PackedFloat32Array(0, 1, 7.5, 2, -7.1)
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_enba8"]
-_data = {
-&"BlueDoorClose": SubResource("Animation_enba8"),
-&"BlueDoorOpen": SubResource("Animation_3508c"),
-&"GreenDoorClose": SubResource("Animation_vv3k2"),
-&"GreenDoorOpen": SubResource("Animation_y0cah"),
-&"PurpleDoorClose": SubResource("Animation_yem64"),
-&"PurpleDoorOpen": SubResource("Animation_yp02q"),
-&"RESET": SubResource("Animation_8x24d")
-}
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_qjybl"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ypkeh"]
+size = Vector3(0.7, 1, 1)
 
 [node name="Node3D" type="Node3D" unique_id=2034682933]
 
@@ -285,6 +194,7 @@ material = SubResource("ShaderMaterial_pqo76")
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1894370945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29)
+collision_layer = 3
 script = ExtResource("2_vv3k2")
 
 [node name="Standing_collision" type="CollisionShape3D" parent="player" unique_id=794150394]
@@ -13567,9 +13477,6 @@ use_collision = true
 size = Vector3(0.2, 1.1, 2.6000001)
 material = SubResource("StandardMaterial3D_vag5h")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1443973305]
-libraries/ = SubResource("AnimationLibrary_enba8")
-
 [node name="CSGBox3D154" type="CSGBox3D" parent="." unique_id=2137713061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.508176, 4.0000005, -8.8149605)
 use_collision = true
@@ -13583,13 +13490,13 @@ size = Vector3(2.9, 6, 0.3)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="GreenDoorOpenArea" type="Area3D" parent="." unique_id=873087786]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("6_vv3k2")
 
-[node name="OpenCollision" type="CollisionShape3D" parent="GreenDoorOpenArea" unique_id=2018190786]
-transform = Transform3D(11, 0, 0, 0, 11, 0, 0, 0, 11, 0, 0, -5)
-shape = SubResource("BoxShape3D_qjybl")
-disabled = true
-debug_color = Color(1, 0, 0, 0.41960785)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreenDoorOpenArea" unique_id=869419923]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, -3.3)
+shape = SubResource("BoxShape3D_ypkeh")
 
 [node name="BlueDoor" type="CSGBox3D" parent="." unique_id=484605150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5000005, 2.0005, -7.15)
@@ -13603,4 +13510,41 @@ use_collision = true
 size = Vector3(3, 6, 0.3)
 material = SubResource("ShaderMaterial_l4avf")
 
+[node name="BlueDoorOpenArea" type="Area3D" parent="." unique_id=1545903683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("7_8x24d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlueDoorOpenArea" unique_id=304217123]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, -3.3)
+shape = SubResource("BoxShape3D_ypkeh")
+
+[node name="PurpleDoorOpenArea" type="Area3D" parent="." unique_id=721416463]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("8_enba8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PurpleDoorOpenArea" unique_id=1581442195]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 7.5, 0, -3.3)
+shape = SubResource("BoxShape3D_ypkeh")
+
+[node name="GreenDoorAnimation" type="AnimationPlayer" parent="." unique_id=1443973305]
+libraries/ = ExtResource("9_enba8")
+speed_scale = 0.5
+
+[node name="BlueDoorAnimation" type="AnimationPlayer" parent="." unique_id=764637675]
+libraries/DoorAnimations = ExtResource("9_enba8")
+
+[node name="PurpleDoorAnimation" type="AnimationPlayer" parent="." unique_id=433550503]
+libraries/DoorAnimations = ExtResource("9_enba8")
+
+[connection signal="area_entered" from="GreenDoorOpenArea" to="GreenDoorOpenArea" method="_on_area_entered"]
 [connection signal="body_entered" from="GreenDoorOpenArea" to="GreenDoorOpenArea" method="_on_body_entered"]
+[connection signal="body_exited" from="GreenDoorOpenArea" to="GreenDoorOpenArea" method="_on_body_exited"]
+[connection signal="area_entered" from="BlueDoorOpenArea" to="BlueDoorOpenArea" method="_on_area_entered"]
+[connection signal="body_entered" from="BlueDoorOpenArea" to="BlueDoorOpenArea" method="_on_body_entered"]
+[connection signal="body_exited" from="BlueDoorOpenArea" to="BlueDoorOpenArea" method="_on_body_exited"]
+[connection signal="area_entered" from="PurpleDoorOpenArea" to="PurpleDoorOpenArea" method="_on_area_entered"]
+[connection signal="body_entered" from="PurpleDoorOpenArea" to="PurpleDoorOpenArea" method="_on_body_entered"]
+[connection signal="body_exited" from="PurpleDoorOpenArea" to="PurpleDoorOpenArea" method="_on_body_exited"]

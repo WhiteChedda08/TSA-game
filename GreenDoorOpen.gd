@@ -1,11 +1,13 @@
 extends Area3D
-@onready var player: CharacterBody3D = $"../player"
-@onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
-@onready var green_door: CSGBox3D = $"../GreenDoor"
-
-
-
+@onready var green_door_animation: AnimationPlayer = $"../GreenDoorAnimation"
 
 
 func _ready():
 	pass
+
+func _on_body_entered(body: Node3D) -> void:
+	green_door_animation.play("GreenDoorOpen")
+	
+
+func _on_body_exited(body: Node3D) -> void:
+	green_door_animation.play("GreenDoorClose")

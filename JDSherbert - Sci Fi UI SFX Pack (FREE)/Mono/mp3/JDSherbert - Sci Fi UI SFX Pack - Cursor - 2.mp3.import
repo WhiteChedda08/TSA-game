@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cwp8hcmlo7tlo"
+path="res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Cursor - 2.mp3-7f6ebb912ae929b55a0d77172b58b9f0.mp3str"
+
+[deps]
+
+source_file="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Cursor - 2.mp3"
+dest_files=["res://.godot/imported/JDSherbert - Sci Fi UI SFX Pack - Cursor - 2.mp3-7f6ebb912ae929b55a0d77172b58b9f0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -49,6 +49,7 @@ var crouching = false
 var sliding = false
 var idle = true
 var jumping = false
+var can_move = true
 #MOVEMENT STUFF
 var air_fuel = 100
 var air_max = 100
