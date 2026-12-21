@@ -8,6 +8,9 @@ signal _lock_camera(locking:bool)
 
 # Animation Stuff
 
+#Air Fuel Bar
+@onready var stamina_bar: TextureProgressBar = $"../CanvasLayer/Stamina/CenterContainer/StaminaBar"
+
 #Sfx
 @onready var walk_sfx: AudioStreamPlayer3D = $Walk_sfx
 
@@ -246,6 +249,7 @@ func on_dash():
 		dash(motion.direction.global)
 		dash_debounce = dash_cooldown
 		air_fuel -= air_cost.dash
+		stamina_bar.value -= air_cost.dash
 func dash(dir:Vector3=Vector3.ZERO, local:bool=false):
 	if dir == Vector3.ZERO:
 		dir = head.transform.basis * Vector3(0,0,-1)
@@ -280,6 +284,7 @@ func on_jump():
 		elif currentJumpCount < POSSIBLE_JUMPS and air_fuel > air_cost.jump:
 			jump()
 			air_fuel -= air_cost.jump
+			stamina_bar.value -= air_cost.jump
 			currentJumpCount += 1
 func exit_slide():
 	sliding = false
@@ -319,6 +324,7 @@ func wall_run():
 		
 func tick_air(delta:float):
 	air_fuel += delta * (air_regen_passive + (air_regen * (clamp(floor_time, 0, air_ground_floor_time)/air_ground_floor_time))) 
+	stamina_bar.value += delta * (air_regen_passive + (air_regen * (clamp(floor_time, 0, air_ground_floor_time)/air_ground_floor_time))) 
 	air_fuel = clamp(air_fuel, air_min, air_max)
 	print(air_fuel)
 		

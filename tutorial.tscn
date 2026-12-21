@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://vbt3hfsbvxo1" path="res://tutorial.gd" id="1_4hjyh"]
 [ext_resource type="Texture2D" uid="uid://k5llmu8nu1qc" path="res://blue_nebulae_1.png" id="1_vmw6g"]
 [ext_resource type="Script" uid="uid://cj7slirpwl27c" path="res://scripts/character_body_3d.gd" id="2_5mrt3"]
-[ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="3_rwowx"]
 [ext_resource type="PackedScene" uid="uid://5wrk6ieo86h" path="res://3D_spaceships_pack/2.glb" id="7_tvjhf"]
 [ext_resource type="Texture2D" uid="uid://bbieadk1fnr7p" path="res://cardboardBoxesPack/gltf/Cardboard_BlueStickerDiffuse.png" id="10_tvjhf"]
 [ext_resource type="AudioStream" uid="uid://bglx0r7x2cjsg" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/2. Entering the Void (Loop).mp3" id="10_vmw6g"]
@@ -21,7 +20,17 @@
 [ext_resource type="AudioStream" uid="uid://hiyg3s8yvyje" path="res://Loops/ship_engine_roomV3.ogg" id="19_53tq2"]
 [ext_resource type="Script" uid="uid://v4vwdkq5p21e" path="res://server_v_4.gd" id="20_4ods2"]
 [ext_resource type="AudioStream" uid="uid://bmupttpnw7q04" path="res://Loops/ship_engine_roomV4.ogg" id="21_0gmok"]
+[ext_resource type="Texture2D" uid="uid://baiaqprou6wjg" path="res://Game UI collection FREE version/PNG/Bars/white/x1/Asset 12.png" id="21_dyhf1"]
+[ext_resource type="Texture2D" uid="uid://c1fr8eq6y7wpi" path="res://tactical-ui-kit/svg/phosphor/icons/icon_gas_can.svg" id="22_0gmok"]
 [ext_resource type="Texture2D" uid="uid://gu4cmy6ueghm" path="res://tactical-ui-kit/svg/phosphor/hud/crosshair_heavy.svg" id="22_tfgte"]
+[ext_resource type="Texture2D" uid="uid://oiujofjv7h71" path="res://tactical-ui-kit/svg/phosphor/icons/icon_hazard.svg" id="23_53tq2"]
+[ext_resource type="Texture2D" uid="uid://b8ndcu075ejde" path="res://Game UI collection FREE version/PNG/Bars/white/x1/Asset 5.png" id="24_53tq2"]
+[ext_resource type="Texture2D" uid="uid://3ipqedh4hhrl" path="res://Game UI collection FREE version/PNG/button/White/1x/Asset 19.png" id="24_nghrg"]
+[ext_resource type="Texture2D" uid="uid://dyd0nhs6o6fsf" path="res://Game UI collection FREE version/PNG/Bars/Blue/x1/Asset 8.png" id="24_ns12n"]
+[ext_resource type="Texture2D" uid="uid://di28oyap8pbd2" path="res://Game UI collection FREE version/PNG/Button with border/White/1x/Asset 8.png" id="26_ns12n"]
+[ext_resource type="Texture2D" uid="uid://ceaxnlhr14ddl" path="res://Game UI collection FREE version/PNG/Bars/white/x1/Asset 11.png" id="27_k62om"]
+[ext_resource type="Texture2D" uid="uid://c0okdclcmefv4" path="res://Game UI collection FREE version/PNG/Borders/White/Group 4 copy.png" id="27_ns12n"]
+[ext_resource type="FontFile" uid="uid://bqhojl8rhcprf" path="res://Bruno_Ace_SC/BrunoAceSC-Regular.ttf" id="31_bb16k"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_cd6k6"]
 panorama = ExtResource("1_vmw6g")
@@ -2475,6 +2484,971 @@ albedo_color = Color(0.28668356, 0.2866836, 0.28668356, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hr3tl"]
 albedo_color = Color(0.54896253, 0.5489626, 0.5489625, 1)
 
+[sub_resource type="Animation" id="Animation_bb16k"]
+resource_name = "BootUp"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6, 6.366667, 6.9, 7.4, 7.4666667, 7.6666665, 8.066667, 8.2, 8.366667, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 0.008695662), Color(0, 0, 0, 0.45882353), Color(0, 0, 0, 0.008695662), Color(0, 0, 0, 1), Color(0, 0, 0, 0.015217364), Color(0, 0, 0, 0.24705882), Color(0, 0, 0, 0.015217364)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Asset19:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 8.533334, 8.900001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(0.51, 0.51)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Group4Copy:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 8.233334, 8.566668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(0.1, -0.10000003)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/Group4Copy2:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 7.133333, 7.3999996),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(0.1, -0.10000125)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Asset8:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 7.466667, 7.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(0.4, 0.4)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/Asset5:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 8, 8.333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(0.2, 0.2)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/IconGasCan:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.033333335, 6.766667, 7.133333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Asset11:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 6.3333335, 6.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(0.3, 0.3)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/IconHazard:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 7.0333333, 7.433333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(0.5, 0.5)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/Stamina:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 6.766667, 7.1000004),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(9.998679e-06, 9.998679e-06), Vector2(0.17, 0.17)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Cursor:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 8.333333, 8.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/Label:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 6.9333334, 7.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.001358e-05, 1.001358e-05), Vector2(1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/BootUp/Label:text")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668, 4.6563644, 4.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "Systems ", "Systems Loading...", "Systems Loading...", ""]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CanvasLayer/BootUp/Label2:text")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4, 4.733333, 4.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "
+", "------------------
+", "------------------
+", ""]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/BootUp/Label3:text")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.4666667, 0.5, 0.6, 0.7, 0.8333333, 0.96666664, 1.0333333, 1.1, 1.2, 1.2666667, 4.766667, 4.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "Pow", "Power Distr", "Power Distribution: 0%", "Power Distribution: 25%", "Power Distribution: 37%", "Power Distribution: 58%", "Power Distribution: 80%", "Power Distribution: Comp", "Power Distribution: Complete", "Power Distribution: Complete", ""]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CanvasLayer/BootUp/Label4:text")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.2666667, 4.7, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "------------------
+", "------------------
+", ""]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("CanvasLayer/BootUp/Label5:text")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 1.2333333, 1.3, 1.3666667, 1.4666667, 4.8333335, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+Cort", "
+Cortex OS: ", "
+Cortex OS: Online", "
+Cortex OS: Online", "
+"]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("CanvasLayer/BootUp/Label6:text")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 1.2333333, 1.3, 1.4, 1.5, 1.5666667, 1.6333333, 1.7333333, 4.9, 5.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "", "
+Neur", "
+Neural Li", "
+Neural Link: 40%", "
+Neural Link: 78%", "
+Neural Link: Connected", "
+Neural Link: Connected", "
+"]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("CanvasLayer/BootUp/Label8:text")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.6333333, 1.7333333, 5, 5.1666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "------------------
+", "------------------", ""]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("CanvasLayer/BootUp/Label7:text")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 1.8, 1.8666667, 1.9333333, 2.0333333, 2.1, 2.2, 2.3333333, 2.4333334, 2.5666666, 2.7333333, 5.0666666, 5.233333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+Se", "
+Servo", "
+Servo Mot", "
+Servo Motor Arr", "
+Servo Motor Array: 0%", "
+Servo Motor Array: 18%", "
+Servo Motor Array: 42%", "
+Servo Motor Array: 67%", "
+Servo Motor Array: 84%", "
+Servo Motor Array: Responsive", "
+Servo Motor Array: Responsive", "
+"]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("CanvasLayer/BootUp/Label9:text")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 2, 2.0666666, 2.1333334, 2.2, 2.2666667, 5.0666666, 5.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+        -Ar", "
+        -Arm (R): ", "
+        -Arm (R): 79%", "
+        -Arm (R): Responsive", "
+        -Arm (R): Responsive", "
+"]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("CanvasLayer/BootUp/Label10:text")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 2.1666667, 2.2333333, 2.3, 2.4, 5.2, 5.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+        -Leg", "
+        -Leg (L): 48%", "
+        -Leg (L): Responsive", "
+        -Leg (L): Responsive", "
+"]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("CanvasLayer/BootUp/Label11:text")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 2.3333333, 2.4, 2.4666667, 2.5333333, 5.233333, 5.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+        -Leg (", "
+        -Leg (L): 71%", "
+        -Leg (L): Responsive", "
+        -Leg (L): Responsive", "
+"]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("CanvasLayer/BootUp/Label12:text")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.5666666, 2.6333334, 2.7, 2.8333333, 5.3333335, 5.5333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+Compress", "
+Compressor Arr", "
+Compressor Array:", "
+Compressor Array: Online", "
+Compressor Array: Online", "
+"]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("CanvasLayer/BootUp/Label13:text")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.0333333, 2.8333333, 2.9, 3, 3.1, 3.2, 3.2666667, 5.4, 5.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+Pneum", "
+Pneumatic Stab", "
+Pneumatic Stabiliz", "
+Pneumatic Stabilizer: Onl", "
+Pneumatic Stabilizer: Online", "
+Pneumatic Stabilizer: Online", "
+"]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("CanvasLayer/BootUp/Label14:text")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 3.1, 3.1666665, 3.2333333, 3.3, 3.4, 3.5333333, 5.4, 5.633333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+Valv", "
+Valve Cont", "
+Valve Control S", "
+Valve Control System:", "
+Valve Control System: Online", "
+Valve Control System: Online", "
+"]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("CanvasLayer/BootUp/Label15:text")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 3.5333333, 3.6, 5.5, 5.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+
+", "
+
+", "------------------
+", "------------------
+", "
+
+"]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("CanvasLayer/BootUp/Label16:text")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0, 3.4333334, 3.5666666, 3.6666667, 5.633333, 5.733333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+
+", "
+
+", "
+ -ERR", "
+ -ERROR-", "
+ -ERROR-", "
+
+"]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("CanvasLayer/BootUp/Label17:text")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 3.666667, 3.7333333, 3.8333333, 3.9, 4.0333333, 5.5333333, 5.766667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+     -Serv", "
+     -Servo Calibr", "
+     -Servo Calibration: ", "
+     -Servo Calibration: False", "
+     -Servo Calibration: False", "
+"]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("CanvasLayer/BootUp/Label18:text")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 3.9666667, 4.0333333, 5.7, 5.8333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "------------------
+", "------------------
+", "
+"]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("CanvasLayer/BootUp/Label19:text")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 4.0666666, 4.1, 4.1666665, 4.233333, 4.3, 4.366667, 4.4666667, 4.5666666, 4.733333, 5.766667, 5.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+
+", "
+Init", "
+Initiating Op", "
+Initiating Optic Arr", "
+Initiating Optic Array: ", "
+Initiating Optic Array: 20%", "
+Initiating Optic Array: 57%", "
+Initiating Optic Array: 98%", "
+Initiating Optic Array: Online", "
+Initiating Optic Array: Online", "
+"]
+}
+
+[sub_resource type="Animation" id="Animation_pm7ge"]
+resource_name = "CautionFlash"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/IconHazard:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666668, 0.46666667, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9019608), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.9019608)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Asset11:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.53333336, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9019608), Color(1, 1, 1, 0.9019608), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.9019608)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 0.5, 0.93333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0yspx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Stamina:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.17, 0.17)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Cursor:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/Label:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Asset19:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.51, 0.51)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/Group4Copy:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, -0.10000003)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/Group4Copy2:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, -0.10000125)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Asset8:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/Asset5:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/IconGasCan:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Asset11:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/IconHazard:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/BootUp/Label:text")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CanvasLayer/BootUp/Label2:text")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [".........."]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/BootUp/Label3:text")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("CanvasLayer/BootUp/Label4:text")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["------------------
+"]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("CanvasLayer/BootUp/Label5:text")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+"]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("CanvasLayer/BootUp/Label6:text")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": ["
+Cortex OS: Online"]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("CanvasLayer/BootUp/Label8:text")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["------------------
+"]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("CanvasLayer/BootUp/Label7:text")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Neural Link: Connected"]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("CanvasLayer/BootUp/Label9:text")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Servo Motor Array: Responsive"]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("CanvasLayer/BootUp/Label10:text")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+        -Arm (R): Responsive"]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("CanvasLayer/BootUp/Label11:text")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+        -Leg (R): Responsive"]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("CanvasLayer/BootUp/Label12:text")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Servo Motor Array: Responsive"]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("CanvasLayer/BootUp/Label13:text")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Servo Motor Array: Responsive"]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("CanvasLayer/BootUp/Label14:text")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Servo Motor Array: Responsive"]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("CanvasLayer/BootUp/Label15:text")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["------------------
+"]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("CanvasLayer/BootUp/Label16:text")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+ERR"]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("CanvasLayer/BootUp/Label17:text")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+Valve Control System: Online"]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("CanvasLayer/BootUp/Label18:text")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["------------------
+"]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("CanvasLayer/BootUp/Label19:text")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+"]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("CanvasLayer/IconHazard:modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9019608)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("CanvasLayer/Label:modulate")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pm7ge"]
+_data = {
+&"BootUp": SubResource("Animation_bb16k"),
+&"CautionFlash": SubResource("Animation_pm7ge"),
+&"RESET": SubResource("Animation_0yspx")
+}
+
 [node name="AnimationPlayer" type="Node3D" unique_id=138930281]
 script = ExtResource("1_4hjyh")
 
@@ -2600,11 +3574,7 @@ collision_mask = 3
 [node name="eyes" type="Node3D" parent="player/nek/head" unique_id=918970293]
 
 [node name="camera" type="Camera3D" parent="player/nek/head/eyes" unique_id=968939864]
-transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -1, -0.9000001, 1)
-
-[node name="Walk_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=535430902]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3000002)
-stream = ExtResource("3_rwowx")
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="baseplate2" type="CSGBox3D" parent="." unique_id=464867724]
 transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 4.25, 5.871778, 22)
@@ -9008,7 +9978,83 @@ shape = SubResource("ConcavePolygonShape3D_bsapx")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=804498479]
 
-[node name="UserInterface" type="Control" parent="CanvasLayer" unique_id=1276014492]
+[node name="Asset19" type="Sprite2D" parent="CanvasLayer" unique_id=1502082021]
+modulate = Color(0.1882353, 0.9490196, 0.54509807, 0.7294118)
+position = Vector2(1167, 664)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("24_nghrg")
+
+[node name="Group4Copy" type="Sprite2D" parent="CanvasLayer" unique_id=345591564]
+modulate = Color(0.1882353, 0.9490196, 1, 0.7764706)
+position = Vector2(1199, 181)
+scale = Vector2(0.1, -0.10000003)
+texture = ExtResource("27_ns12n")
+
+[node name="Group4Copy2" type="Sprite2D" parent="CanvasLayer" unique_id=933774142]
+modulate = Color(0.1882353, 0.9490196, 1, 0.7764706)
+position = Vector2(-46, 466.00003)
+rotation = 3.1415925
+scale = Vector2(0.1, -0.10000125)
+texture = ExtResource("27_ns12n")
+
+[node name="Asset8" type="Sprite2D" parent="CanvasLayer" unique_id=1668117580]
+modulate = Color(1, 1, 1, 0.8627451)
+position = Vector2(207, 82)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("26_ns12n")
+
+[node name="Asset5" type="Sprite2D" parent="CanvasLayer" unique_id=2117236368]
+modulate = Color(0.1882353, 0.9490196, 0.54509807, 0.8117647)
+position = Vector2(80, 82)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("24_53tq2")
+
+[node name="IconGasCan" type="Sprite2D" parent="CanvasLayer" unique_id=1675764256]
+modulate = Color(1, 1, 1, 0.88235295)
+position = Vector2(82, 83)
+texture = ExtResource("22_0gmok")
+
+[node name="Asset11" type="Sprite2D" parent="CanvasLayer" unique_id=1136687369]
+modulate = Color(1, 1, 1, 0.9019608)
+position = Vector2(573, 503.00003)
+rotation = -6.2831855
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("27_k62om")
+
+[node name="IconHazard" type="Sprite2D" parent="CanvasLayer" unique_id=373404108]
+modulate = Color(1, 1, 1, 0.9019608)
+position = Vector2(406, 504)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("23_53tq2")
+
+[node name="Stamina" type="Control" parent="CanvasLayer" unique_id=310953598]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 271.0
+offset_top = 118.0
+offset_right = 311.0
+offset_bottom = 158.00003
+scale = Vector2(0.17, 0.17)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Stamina" unique_id=1815729855]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+use_top_left = true
+
+[node name="StaminaBar" type="TextureProgressBar" parent="CanvasLayer/Stamina/CenterContainer" unique_id=77485956]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 2
+value = 100.0
+texture_under = ExtResource("21_dyhf1")
+texture_progress = ExtResource("24_ns12n")
+texture_progress_offset = Vector2(50, 25)
+tint_under = Color(0.35343763, 0.35343757, 0.3534376, 1)
+tint_progress = Color(0.1882353, 0.9490196, 1, 1)
+
+[node name="Cursor" type="Control" parent="CanvasLayer" unique_id=1276014492]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -9017,7 +10063,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/UserInterface" unique_id=224216537]
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Cursor" unique_id=224216537]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -9034,6 +10080,237 @@ scale = Vector2(0.5, 0.5)
 pivot_offset = Vector2(0.5, 0.5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/UserInterface/CenterContainer" unique_id=315872939]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Cursor/CenterContainer" unique_id=315872939]
 layout_mode = 2
 texture = ExtResource("22_tfgte")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=873580088]
+offset_left = 425.0
+offset_top = 494.0
+offset_right = 750.0
+offset_bottom = 517.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "CAUTION: Systems Uncalibrated"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2141005036]
+offset_left = -8.0
+offset_right = 32.0
+offset_bottom = 40.0
+scale = Vector2(30.920002, 17.640001)
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="BootUp" type="Control" parent="CanvasLayer" unique_id=1958660121]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/BootUp" unique_id=177283889]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 198.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+
+[node name="Label2" type="Label" parent="CanvasLayer/BootUp" unique_id=2037963177]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 38.0
+offset_right = 198.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = ".........."
+
+[node name="Label3" type="Label" parent="CanvasLayer/BootUp" unique_id=296593004]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 58.0
+offset_right = 209.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+
+[node name="Label4" type="Label" parent="CanvasLayer/BootUp" unique_id=721377116]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 76.0
+offset_right = 208.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "------------------
+"
+
+[node name="Label5" type="Label" parent="CanvasLayer/BootUp" unique_id=266476705]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 69.0
+offset_right = 208.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+"
+
+[node name="Label6" type="Label" parent="CanvasLayer/BootUp" unique_id=1975140264]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 90.0
+offset_right = 208.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Cortex OS: Online"
+
+[node name="Label8" type="Label" parent="CanvasLayer/BootUp" unique_id=998977469]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 136.0
+offset_right = 208.0
+offset_bottom = 181.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "------------------
+"
+
+[node name="Label7" type="Label" parent="CanvasLayer/BootUp" unique_id=906680642]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 130.0
+offset_right = 245.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Neural Link: Connected"
+
+[node name="Label9" type="Label" parent="CanvasLayer/BootUp" unique_id=1253987042]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 158.0
+offset_right = 332.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Servo Motor Array: Responsive"
+
+[node name="Label10" type="Label" parent="CanvasLayer/BootUp" unique_id=680659463]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 183.0
+offset_right = 332.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+        -Arm (R): Responsive"
+
+[node name="Label11" type="Label" parent="CanvasLayer/BootUp" unique_id=1970766835]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 206.0
+offset_right = 332.0
+offset_bottom = 251.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+        -Leg (R): Responsive"
+
+[node name="Label12" type="Label" parent="CanvasLayer/BootUp" unique_id=1595819853]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 233.0
+offset_right = 332.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Servo Motor Array: Responsive"
+
+[node name="Label13" type="Label" parent="CanvasLayer/BootUp" unique_id=1689305656]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 252.0
+offset_right = 332.0
+offset_bottom = 297.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Servo Motor Array: Responsive"
+
+[node name="Label14" type="Label" parent="CanvasLayer/BootUp" unique_id=899465485]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 273.0
+offset_right = 332.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Servo Motor Array: Responsive"
+
+[node name="Label15" type="Label" parent="CanvasLayer/BootUp" unique_id=2056440680]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 317.0
+offset_right = 208.0
+offset_bottom = 362.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "------------------
+"
+
+[node name="Label16" type="Label" parent="CanvasLayer/BootUp" unique_id=196921431]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 314.0
+offset_right = 429.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+ERR"
+
+[node name="Label17" type="Label" parent="CanvasLayer/BootUp" unique_id=75404938]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 344.0
+offset_right = 332.0
+offset_bottom = 389.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+Valve Control System: Online"
+
+[node name="Label18" type="Label" parent="CanvasLayer/BootUp" unique_id=1661653038]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 400.0
+offset_right = 208.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "------------------
+"
+
+[node name="Label19" type="Label" parent="CanvasLayer/BootUp" unique_id=1687703323]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 392.0
+offset_right = 332.0
+offset_bottom = 437.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("31_bb16k")
+text = "
+"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1468269047]
+libraries/ = SubResource("AnimationLibrary_pm7ge")
+speed_scale = 0.5
