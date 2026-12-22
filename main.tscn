@@ -1,33 +1,25 @@
 [gd_scene format=4 uid="uid://bsxg8vbm2rc2a"]
 
-[ext_resource type="Texture2D" uid="uid://dy0w5lbkmuylh" path="res://godot-prototype-texture/PNG/checker_512x512/checker_black_512x512.png" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://cuc1fm15p2wg3" path="res://game_data.gd" id="1_lquwl"]
-[ext_resource type="Texture2D" uid="uid://bfbx43t08wwes" path="res://godot-prototype-texture/PNG/checker_512x512/checker_orange_512x512.png" id="2_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://bvvjn1f8vfaf7" path="res://godot-prototype-texture/PNG/checker_512x512/checker_red_512x512.png" id="3_1bvp3"]
 [ext_resource type="Script" uid="uid://cj7slirpwl27c" path="res://scripts/character_body_3d.gd" id="3_lquwl"]
 [ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="6_7mycd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3drfw"]
-albedo_texture = ExtResource("1_h2yge")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mhrpb"]
-albedo_texture = ExtResource("2_1bvp3")
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
-albedo_texture = ExtResource("1_h2yge")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
-albedo_texture = ExtResource("3_1bvp3")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
 diffuse_mode = 3
 specular_mode = 1
-albedo_texture = ExtResource("1_h2yge")
 roughness = 0.0
 uv1_triplanar = true
 uv1_world_triplanar = true
@@ -17560,7 +17552,6 @@ _data = {
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt0p5"]
-albedo_texture = ExtResource("1_h2yge")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
@@ -17581,168 +17572,169 @@ glow_enabled = true
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lquwl"]
 height = 1.2
 
-[node name="main" type="Node3D" unique_id=1758455306]
-script = ExtResource("1_lquwl")
+[node name="RootNode" type="Node3D" unique_id=2038522298]
 
-[node name="stage" type="Node3D" parent="." unique_id=124633219]
+[node name="MainNode" type="Node3D" parent="." unique_id=1758455306]
 
-[node name="baseplate" type="CSGBox3D" parent="stage" unique_id=1412033563]
+[node name="stage" type="Node3D" parent="MainNode" unique_id=124633219]
+
+[node name="baseplate" type="CSGBox3D" parent="MainNode/stage" unique_id=1412033563]
 transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.02000001, 0)
 use_collision = true
 size = Vector3(48, 0, 48)
 material = SubResource("StandardMaterial3D_3drfw")
 
-[node name="border" type="CSGCombiner3D" parent="stage" unique_id=1740257651]
+[node name="border" type="CSGCombiner3D" parent="MainNode/stage" unique_id=1740257651]
 use_collision = true
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="stage/border" unique_id=427008756]
+[node name="CSGBox3D5" type="CSGBox3D" parent="MainNode/stage/border" unique_id=427008756]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 2.9159997, 0, 1, 0, -4.371139e-08, 24.000002, 12.780001, 1.4156103e-07)
 size = Vector3(48, 8.8, 0.1)
 material = SubResource("StandardMaterial3D_mhrpb")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="stage/border" unique_id=1146715570]
+[node name="CSGBox3D6" type="CSGBox3D" parent="MainNode/stage/border" unique_id=1146715570]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 2.9159997, 0, 1, 0, -4.371139e-08, -23.999998, 12.780001, 1.4156103e-07)
 size = Vector3(48, 8.8, 0.1)
 material = SubResource("StandardMaterial3D_mhrpb")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="stage/border" unique_id=1084718174]
+[node name="CSGBox3D7" type="CSGBox3D" parent="MainNode/stage/border" unique_id=1084718174]
 transform = Transform3D(1, 0, 3.5527137e-15, 0, 2.9159997, 0, -3.5527137e-15, 0, 1, 1.9073486e-06, 12.780001, -24)
 size = Vector3(48, 8.8, 0.1)
 material = SubResource("StandardMaterial3D_mhrpb")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="stage/border" unique_id=1105130444]
+[node name="CSGBox3D8" type="CSGBox3D" parent="MainNode/stage/border" unique_id=1105130444]
 transform = Transform3D(1, 0, 3.5527137e-15, 0, 2.9159997, 0, -3.5527137e-15, 0, 1, 1.9073486e-06, 12.780001, 24.000002)
 material_override = SubResource("StandardMaterial3D_7mycd")
 size = Vector3(48, 8.8, 0.1)
 material = SubResource("StandardMaterial3D_mhrpb")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="stage/border" unique_id=1271749582]
+[node name="CSGBox3D9" type="CSGBox3D" parent="MainNode/stage/border" unique_id=1271749582]
 transform = Transform3D(1, 0, 3.5527137e-15, 0, 0.9, 0, -3.5527137e-15, 0, 1, 1.9073486e-06, 3.98, 1.9073486e-06)
 size = Vector3(48, 8.8, 0.1)
 material = SubResource("StandardMaterial3D_mhrpb")
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="stage/border/CSGBox3D9" unique_id=195382762]
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="MainNode/stage/border/CSGBox3D9" unique_id=195382762]
 transform = Transform3D(7.145887, -3.552714e-15, 4.5424436e-14, 2.5387292e-14, -4.3711395e-08, -12.785847, 2.538729e-14, 1.0000001, -5.58887e-07, -12.8, -3.0000005, 0)
 operation = 2
 sides = 20
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="stage/border/CSGBox3D9" unique_id=237531700]
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="MainNode/stage/border/CSGBox3D9" unique_id=237531700]
 transform = Transform3D(7.145887, -3.552714e-15, 4.5424436e-14, 2.5387292e-14, -4.3711395e-08, -12.785847, 2.538729e-14, 1.0000001, -5.58887e-07, 2.3841858e-07, -3.0000005, 0)
 operation = 2
 sides = 20
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="stage/border/CSGBox3D9" unique_id=611036519]
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="MainNode/stage/border/CSGBox3D9" unique_id=611036519]
 transform = Transform3D(7.145887, -3.552714e-15, 4.5424436e-14, 2.5387292e-14, -4.3711395e-08, -12.785847, 2.538729e-14, 1.0000001, -5.58887e-07, 13.200001, -3.0000005, 0)
 operation = 2
 sides = 20
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="stage" unique_id=1710839395]
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1710839395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3.8125, 0)
 use_collision = true
 radius = 1.6142578
 height = 9.425
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="stage" unique_id=656338623]
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="MainNode/stage" unique_id=656338623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.8124995, 0)
 use_collision = true
 radius = 1.6142578
 height = 9.424999
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="stage" unique_id=771912321]
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="MainNode/stage" unique_id=771912321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.500002, 3.775, 0)
 use_collision = true
 radius = 2.5
 height = 9.35
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="stage" unique_id=521410813]
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="MainNode/stage" unique_id=521410813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.499998, 3.8125, 0)
 use_collision = true
 radius = 2.5
 height = 9.425
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="stage" unique_id=838177894]
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="MainNode/stage" unique_id=838177894]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.0093746185, 7.749999, 0)
 use_collision = true
 radius = 0.8
 height = 48.018753
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="baseplate2" type="CSGBox3D" parent="stage" unique_id=1435759954]
+[node name="baseplate2" type="CSGBox3D" parent="MainNode/stage" unique_id=1435759954]
 transform = Transform3D(1, 0, 0, 0, 1.71, 0, 0, 0, 1, 16.5, 1.8040001, 18.5)
 use_collision = true
 size = Vector3(15, 0.6, 11)
 material = SubResource("StandardMaterial3D_3drfw")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="stage" unique_id=1964784273]
+[node name="CSGBox3D" type="CSGBox3D" parent="MainNode/stage" unique_id=1964784273]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -6.5000005, 0.5, 11.5)
 use_collision = true
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="stage" unique_id=1806869256]
+[node name="CSGBox3D2" type="CSGBox3D" parent="MainNode/stage" unique_id=1806869256]
 transform = Transform3D(5.1, 0, 0, 0, 2.86, 0, 0, 0, 5, -6.5000005, 0.929, 20.5)
 use_collision = true
 size = Vector3(1, 0.7, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="stage" unique_id=1715357443]
+[node name="CSGBox3D3" type="CSGBox3D" parent="MainNode/stage" unique_id=1715357443]
 transform = Transform3D(5.1, 0, 0, 0, 2.86, 0, 0, 0, 5, -14.600001, 1.358, 16.6)
 use_collision = true
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="stage" unique_id=700823656]
+[node name="CSGBox3D4" type="CSGBox3D" parent="MainNode/stage" unique_id=700823656]
 transform = Transform3D(5.1, 0, 0, 0, 2.86, 0, 0, 0, 5, -13.500001, 1.9300001, 7.4000006)
 use_collision = true
 size = Vector3(1, 1.4, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="stage/CSGBox3D4" unique_id=1465496911]
+[node name="CSGBox3D6" type="CSGBox3D" parent="MainNode/stage/CSGBox3D4" unique_id=1465496911]
 transform = Transform3D(1, 0, 0, 0, 0.34965038, 0, 0, 0, 1, -0.03039217, 0.024475455, 0.019999743)
 operation = 2
 size = Vector3(1.1, 2, 0.6)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="stage" unique_id=376246397]
+[node name="CSGBox3D5" type="CSGBox3D" parent="MainNode/stage" unique_id=376246397]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 9.469999, 5.2500005, 2.5999997)
 use_collision = true
 size = Vector3(2.8, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="stage" unique_id=19821319]
+[node name="CSGBox3D6" type="CSGBox3D" parent="MainNode/stage" unique_id=19821319]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -6.245001, 4.55, 2.5999997)
 use_collision = true
 size = Vector3(1.5, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="stage" unique_id=1426039913]
+[node name="CSGBox3D7" type="CSGBox3D" parent="MainNode/stage" unique_id=1426039913]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 9.921347, 7.1500006, 2.5999997)
 use_collision = true
 size = Vector3(0.76523435, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="stage" unique_id=1276269299]
+[node name="CSGBox3D8" type="CSGBox3D" parent="MainNode/stage" unique_id=1276269299]
 transform = Transform3D(3.6062446, -0.70710677, 0, 3.6062446, 0.70710677, 0, 0, 0, 5, 17.729687, 6.9696884, 2.5999997)
 use_collision = true
 size = Vector3(0.90000004, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="stage" unique_id=2070528562]
+[node name="CSGBox3D9" type="CSGBox3D" parent="MainNode/stage" unique_id=2070528562]
 transform = Transform3D(5.1, 0, 0, 0, 0.99999994, 0, 0, 0, 5, 21.529688, 8.569689, 2.5999997)
 use_collision = true
 size = Vector3(0.90000004, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="stage" unique_id=1199973915]
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1199973915]
 transform = Transform3D(-1.005362e-07, 1, 0, -2.3000002, -4.371139e-08, 0, 0, 0, 2.38, 0.0093746185, 10.349999, 0)
 use_collision = true
 radius = 0.8
 height = 48.018753
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="stage/CSGCylinder3D7" unique_id=1230971429]
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="MainNode/stage/CSGCylinder3D7" unique_id=1230971429]
 transform = Transform3D(1, 7.283063e-14, 0, 4.618528e-13, 0.9999961, 0, 0, 0, 0.97058815, 0, 0, 0)
 operation = 2
 use_collision = true
@@ -17750,70 +17742,70 @@ radius = 0.8
 height = 48.018753
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="stage/CSGCylinder3D7" unique_id=108468948]
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="MainNode/stage/CSGCylinder3D7" unique_id=108468948]
 transform = Transform3D(1, 1.900474e-08, -4.561186e-08, 1.9004204e-08, -4.3711378e-08, 2.3999996, 1.1179389e-08, -0.5882352, -6.171019e-08, -4.7683716e-07, 21.699995, 0.3207719)
 operation = 2
 radius = 0.6
 height = 2.140625
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="stage/CSGCylinder3D7" unique_id=1410969522]
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="MainNode/stage/CSGCylinder3D7" unique_id=1410969522]
 transform = Transform3D(1, 1.9004684e-08, -4.561186e-08, 1.9004204e-08, -4.3711378e-08, 2.3999996, 1.1179389e-08, -0.5882352, -6.171019e-08, 4.7683716e-07, -16.600004, -0.21737142)
 operation = 2
 radius = 0.6
 height = 3.9703126
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="stage" unique_id=1036571384]
+[node name="CSGBox3D10" type="CSGBox3D" parent="MainNode/stage" unique_id=1036571384]
 transform = Transform3D(10.2, 0, 0, 0, 1, 0, 0, 0, 5, -6.479209, 8.85, -1.1500001)
 use_collision = true
 size = Vector3(3.6096926, 0.5, 2.5)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="stage" unique_id=366965557]
+[node name="CSGBox3D11" type="CSGBox3D" parent="MainNode/stage" unique_id=366965557]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -16.445, 8.85, 11.4)
 use_collision = true
 size = Vector3(1.5, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="stage" unique_id=895942280]
+[node name="CSGBox3D12" type="CSGBox3D" parent="MainNode/stage" unique_id=895942280]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -16.445, 8.85, 19.5)
 use_collision = true
 size = Vector3(1.5, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="stage" unique_id=582536253]
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="MainNode/stage" unique_id=582536253]
 transform = Transform3D(0.7, 0, 0, 0, 0.21213204, -0.45961937, 0, 0.21213204, 0.45961937, 6.5000005, 3.360704, 2.763205)
 use_collision = true
 radius = 0.3
 height = 17.025002
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="stage" unique_id=124116603]
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="MainNode/stage" unique_id=124116603]
 transform = Transform3D(1.75, 0, 0, 0, 0.54, 0, 0, 0, 1.9109997, 6.5000005, 5.4225793, 9.763205)
 use_collision = true
 radius = 0.3
 height = 24.612501
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="stage" unique_id=223464852]
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="MainNode/stage" unique_id=223464852]
 transform = Transform3D(1.75, 0, 0, 0, 0.54, 0, 0, 0, 1.9109997, 0.9000006, 5.9102144, 15.063205)
 use_collision = true
 radius = 0.3
 height = 26.418556
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="stage" unique_id=1100723112]
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1100723112]
 transform = Transform3D(0.7, 0, 0, 0, 0.21213204, -0.45961937, 0, 0.21213204, 0.45961937, -6.5, 2.760704, 2.763205)
 use_collision = true
 radius = 0.3
 height = 17.025002
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="AnimationLibrary_Godot_Standard" type="Node3D" parent="stage" unique_id=2128826765]
+[node name="AnimationLibrary_Godot_Standard" type="Node3D" parent="MainNode/stage" unique_id=2128826765]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 14.3)
 
-[node name="Rig" type="Node3D" parent="stage/AnimationLibrary_Godot_Standard" unique_id=859137524]
+[node name="Rig" type="Node3D" parent="MainNode/stage/AnimationLibrary_Godot_Standard" unique_id=859137524]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="stage/AnimationLibrary_Godot_Standard/Rig" unique_id=2104777509]
+[node name="Skeleton3D" type="Skeleton3D" parent="MainNode/stage/AnimationLibrary_Godot_Standard/Rig" unique_id=2104777509]
 bones/0/name = "root"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
@@ -18186,15 +18178,15 @@ bones/52/position = Vector3(-3.5306584e-09, 0.17330109, -8.185452e-09)
 bones/52/rotation = Quaternion(-0.00013717555, 0.9643068, -0.26478708, -0.00049942714)
 bones/52/scale = Vector3(1, 1.0000004, 0.99999976)
 
-[node name="Mannequin" type="MeshInstance3D" parent="stage/AnimationLibrary_Godot_Standard/Rig/Skeleton3D" unique_id=508956413]
+[node name="Mannequin" type="MeshInstance3D" parent="MainNode/stage/AnimationLibrary_Godot_Standard/Rig/Skeleton3D" unique_id=508956413]
 mesh = SubResource("ArrayMesh_pq6ph")
 skin = SubResource("Skin_ef54y")
 skeleton = NodePath("..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="stage/AnimationLibrary_Godot_Standard" unique_id=1075074676]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainNode/stage/AnimationLibrary_Godot_Standard" unique_id=1075074676]
 libraries/ = SubResource("AnimationLibrary_82p05")
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="stage" unique_id=669312023]
+[node name="CSGBox3D13" type="CSGBox3D" parent="MainNode/stage" unique_id=669312023]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 11.99864, 5.44965, 9.757851)
 use_collision = true
 collision_layer = 3
@@ -18202,7 +18194,7 @@ collision_mask = 3
 size = Vector3(2.0850587, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="stage" unique_id=1830884517]
+[node name="CSGBox3D14" type="CSGBox3D" parent="MainNode/stage" unique_id=1830884517]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 6.1402073, 5.44965, 15.010986)
 use_collision = true
 collision_layer = 3
@@ -18210,7 +18202,7 @@ collision_mask = 3
 size = Vector3(2.0850587, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="stage" unique_id=1079780409]
+[node name="CSGBox3D15" type="CSGBox3D" parent="MainNode/stage" unique_id=1079780409]
 transform = Transform3D(5.1206093, 0, 0, 0, 1.0040411, 0, 0, 0, 5.020205, -5.183924, 9.149943, 15.010834)
 use_collision = true
 collision_layer = 3
@@ -18218,7 +18210,7 @@ collision_mask = 3
 size = Vector3(2.2834716, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D16" type="CSGBox3D" parent="stage" unique_id=753244414]
+[node name="CSGBox3D16" type="CSGBox3D" parent="MainNode/stage" unique_id=753244414]
 transform = Transform3D(0.019458335, 5.1555185e-13, -4.999964, -6.8913925e-10, 1.0000002, 0, 5.099963, 1.3512437e-10, 0.0190768, -5.008444, 9.155457, 12.400021)
 use_collision = true
 collision_layer = 3
@@ -18226,7 +18218,7 @@ collision_mask = 3
 size = Vector3(1.061084, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D17" type="CSGBox3D" parent="stage" unique_id=1423542160]
+[node name="CSGBox3D17" type="CSGBox3D" parent="MainNode/stage" unique_id=1423542160]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -7.697872, 9.155457, 6.717167)
 use_collision = true
 collision_layer = 3
@@ -18234,7 +18226,7 @@ collision_mask = 3
 size = Vector3(2.0850587, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D18" type="CSGBox3D" parent="stage" unique_id=792952386]
+[node name="CSGBox3D18" type="CSGBox3D" parent="MainNode/stage" unique_id=792952386]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 5.167439, 8.188887, 9.780954)
 use_collision = true
 collision_layer = 3
@@ -18242,70 +18234,70 @@ collision_mask = 3
 size = Vector3(2.0850587, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D19" type="CSGBox3D" parent="stage" unique_id=1503644029]
+[node name="CSGBox3D19" type="CSGBox3D" parent="MainNode/stage" unique_id=1503644029]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 11.881473, 8.060847, 9.7313175)
 use_collision = true
 size = Vector3(2.131372, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D20" type="CSGBox3D" parent="stage" unique_id=1590374556]
+[node name="CSGBox3D20" type="CSGBox3D" parent="MainNode/stage" unique_id=1590374556]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 5.1771393, 10.819675, 9.7313175)
 use_collision = true
 size = Vector3(2.1031556, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D21" type="CSGBox3D" parent="stage" unique_id=698008051]
+[node name="CSGBox3D21" type="CSGBox3D" parent="MainNode/stage" unique_id=698008051]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 6.180141, 8.060847, 15.060006)
 use_collision = true
 size = Vector3(2.0705688, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D22" type="CSGBox3D" parent="stage" unique_id=1262082839]
+[node name="CSGBox3D22" type="CSGBox3D" parent="MainNode/stage" unique_id=1262082839]
 transform = Transform3D(5.1206093, 0, 0, 0, 1.0040411, 0, 0, 0, 5.0202055, -5.157535, 11.889372, 15.086632)
 use_collision = true
 size = Vector3(2.3762329, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D23" type="CSGBox3D" parent="stage" unique_id=1515307489]
+[node name="CSGBox3D23" type="CSGBox3D" parent="MainNode/stage" unique_id=1515307489]
 transform = Transform3D(-0.059830174, 0, 4.999656, 0, 1, 0, -5.0996485, 0, -0.058657035, -5.0432177, 11.883859, 12.3647)
 use_collision = true
 size = Vector3(1.0499939, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D24" type="CSGBox3D" parent="stage" unique_id=628391109]
+[node name="CSGBox3D24" type="CSGBox3D" parent="MainNode/stage" unique_id=628391109]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, -7.7056303, 11.883859, 6.7296867)
 use_collision = true
 size = Vector3(2.067511, 0.5, 0.19850159)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D25" type="CSGBox3D" parent="stage" unique_id=620727045]
+[node name="CSGBox3D25" type="CSGBox3D" parent="MainNode/stage" unique_id=620727045]
 transform = Transform3D(5.1, 0, 0, 0, 1, 0, 0, 0, 5, 15.916952, 8.723824, 7.5281944)
 use_collision = true
 size = Vector3(0.8, 0.5, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="stage" unique_id=383644607]
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="MainNode/stage" unique_id=383644607]
 transform = Transform3D(1.75, 0, 0, 0, 0.54, 0, 0, 0, 1.9109997, -10.981149, 5.872641, 15.063205)
 use_collision = true
 radius = 0.3
 height = 26.279396
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="stage" unique_id=862531677]
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="MainNode/stage" unique_id=862531677]
 transform = Transform3D(1.75, 0, 0, 0, 0.54, 0, 0, 0, 1.9109997, -2.5277374, 5.9102144, 6.6632957)
 use_collision = true
 radius = 0.3
 height = 26.418556
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="stage" unique_id=1254603159]
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1254603159]
 transform = Transform3D(1.75, 0, 0, 0, 0.54, 0, 0, 0, 1.9109997, -12.899111, 8.342719, 6.6632957)
 use_collision = true
 radius = 0.3
 height = 17.409279
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGBox3D26" type="CSGBox3D" parent="stage" unique_id=1926717108]
+[node name="CSGBox3D26" type="CSGBox3D" parent="MainNode/stage" unique_id=1926717108]
 transform = Transform3D(0.019458309, -0.014422389, -4.999444, -6.890675e-10, 0.9998962, -0.072112456, 5.099963, 5.5029086e-05, 0.019075587, -16.984352, 6.162879, 2.6039453)
 use_collision = true
 collision_layer = 3
@@ -18313,34 +18305,34 @@ collision_mask = 3
 size = Vector3(1, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="stage" unique_id=219934284]
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="MainNode/stage" unique_id=219934284]
 transform = Transform3D(3.875718, 0, 0, 0, 0.009030267, 3.884725, 0, -0.5507229, 0.063698284, 2.0009065, 4.7328587, 21.936913)
 use_collision = true
 radius = 0.3154297
 height = 7.302149
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="stage" unique_id=1963096079]
+[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1963096079]
 transform = Transform3D(3.875718, 0, 0, 0, 0.009030267, 3.884725, 0, -0.5507229, 0.063698284, 6.488682, 3.9496617, 21.936913)
 use_collision = true
 radius = 0.3154297
 height = 7.302149
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="stage" unique_id=581302015]
+[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="MainNode/stage" unique_id=581302015]
 transform = Transform3D(3.875718, 0, 0, 0, 0.009030267, 3.884725, 0, -0.5507229, 0.063698284, -3.7411187, 4.0715885, 21.936913)
 use_collision = true
 radius = 0.3154297
 height = 7.302149
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGPolygon3D" type="CSGPolygon3D" parent="stage" unique_id=733559300]
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="MainNode/stage" unique_id=733559300]
 transform = Transform3D(-1.835878e-07, 0, -3.74, 0, 1.3999999, 0, 4.1999993, 0, -1.6348058e-07, 11.2, 0, -7.1000004)
 use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 1, 1, 1, 1.5, 0)
 material = SubResource("StandardMaterial3D_qt0p5")
 
-[node name="CSGBox3D27" type="CSGBox3D" parent="stage" unique_id=574955363]
+[node name="CSGBox3D27" type="CSGBox3D" parent="MainNode/stage" unique_id=574955363]
 transform = Transform3D(-2.2292808e-07, -0.014422488, -4.99948, 0, 0.9998961, -0.07211244, 5.1000004, -1.5616527e-09, -2.1846706e-07, 15.098639, 2.84965, -10.242149)
 use_collision = true
 collision_layer = 3
@@ -18348,76 +18340,79 @@ collision_mask = 3
 size = Vector3(2.0850587, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D28" type="CSGBox3D" parent="stage" unique_id=2096606633]
+[node name="CSGBox3D28" type="CSGBox3D" parent="MainNode/stage" unique_id=2096606633]
 transform = Transform3D(-2.2292808e-07, -0.014422488, -4.99948, 0, 0.9998961, -0.07211244, 5.1000004, -1.5616527e-09, -2.1846706e-07, 10.898639, 2.84965, -14.6952505)
 use_collision = true
 size = Vector3(1.4, 5.7182617, 0.047851563)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGBox3D29" type="CSGBox3D" parent="stage" unique_id=1113308740]
+[node name="CSGBox3D29" type="CSGBox3D" parent="MainNode/stage" unique_id=1113308740]
 transform = Transform3D(5.1, 0, 0, 0, 2.86, 0, 0, 0, 5, 13.089999, 1.0289999, -21.4)
 use_collision = true
 size = Vector3(0.8, 0.7, 1)
 material = SubResource("StandardMaterial3D_1bvp3")
 
-[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="stage" unique_id=1796529431]
+[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="MainNode/stage" unique_id=1796529431]
 transform = Transform3D(1.26, 0, 0, 0, 0.54, 0, 0, 0, 1.3759197, 8.472262, 7.933962, 4.563296)
 use_collision = true
 radius = 0.3
 height = 3.3046389
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="stage" unique_id=571166631]
+[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="MainNode/stage" unique_id=571166631]
 transform = Transform3D(1.26, 0, 0, 0, 0.54, 0, 0, 0, 1.3759197, 11.472262, 7.933962, 4.563296)
 use_collision = true
 radius = 0.3
 height = 3.3046389
 material = SubResource("StandardMaterial3D_lquwl")
 
-[node name="env" type="Node3D" parent="." unique_id=1156764981]
+[node name="env" type="Node3D" parent="MainNode" unique_id=1156764981]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="env" unique_id=425241096]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MainNode/env" unique_id=425241096]
 environment = SubResource("Environment_5vw27")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env" unique_id=1721174160]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MainNode/env" unique_id=1721174160]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="player" type="CharacterBody3D" parent="." unique_id=2078820261]
+[node name="MainPlayer" type="CharacterBody3D" parent="MainNode" unique_id=2078820261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.3)
 script = ExtResource("3_lquwl")
 
-[node name="Standing_collision" type="CollisionShape3D" parent="player" unique_id=246850512]
+[node name="Standing_collision" type="CollisionShape3D" parent="MainNode/MainPlayer" unique_id=246850512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90000004, -0.3000002)
 shape = SubResource("CapsuleShape3D_1bvp3")
 
-[node name="Crouching_collision" type="CollisionShape3D" parent="player" unique_id=1824193072]
+[node name="Crouching_collision" type="CollisionShape3D" parent="MainNode/MainPlayer" unique_id=1824193072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50000006, -0.3000002)
 shape = SubResource("CapsuleShape3D_lquwl")
 
-[node name="CrouchRaycast" type="RayCast3D" parent="player" unique_id=923299917]
+[node name="CrouchRaycast" type="RayCast3D" parent="MainNode/MainPlayer" unique_id=923299917]
 transform = Transform3D(1, 0, 0, 0, 0.864, 0, 0, 0, 1, 0, 0.19999996, -0.3000002)
 target_position = Vector3(0, 2, 0)
 
-[node name="nek" type="Node3D" parent="player" unique_id=38523641]
+[node name="nek" type="Node3D" parent="MainNode/MainPlayer" unique_id=38523641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.3000002)
 
-[node name="head" type="Node3D" parent="player/nek" unique_id=58628416]
+[node name="head" type="Node3D" parent="MainNode/MainPlayer/nek" unique_id=58628416]
 
-[node name="RayCastLeft" type="RayCast3D" parent="player/nek/head" unique_id=948122738]
+[node name="RayCastLeft" type="RayCast3D" parent="MainNode/MainPlayer/nek/head" unique_id=948122738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0.3000002)
 target_position = Vector3(-1, 0, 0.5)
 collision_mask = 3
 
-[node name="RayCastRight" type="RayCast3D" parent="player/nek/head" unique_id=1291082527]
+[node name="RayCastRight" type="RayCast3D" parent="MainNode/MainPlayer/nek/head" unique_id=1291082527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0.3000002)
 target_position = Vector3(1, 0, 0.5)
 collision_mask = 3
 
-[node name="eyes" type="Node3D" parent="player/nek/head" unique_id=314834590]
+[node name="eyes" type="Node3D" parent="MainNode/MainPlayer/nek/head" unique_id=314834590]
 
-[node name="camera" type="Camera3D" parent="player/nek/head/eyes" unique_id=101131142]
+[node name="camera" type="Camera3D" parent="MainNode/MainPlayer/nek/head/eyes" unique_id=101131142]
 
-[node name="Walk_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=2014691551]
+[node name="Walk_sfx" type="AudioStreamPlayer3D" parent="MainNode/MainPlayer" unique_id=2014691551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3000002)
 stream = ExtResource("6_7mycd")
+
+[node name="GameDataNode" type="Node3D" parent="." unique_id=1516547838]
+script = ExtResource("1_lquwl")

@@ -13,5 +13,14 @@ var settings = {
 	}
 }
 
+func findFirstChildOfClass(parent, type_name: String):
+	for child in parent.find_children("*", type_name):
+		return child
+	return null
+
+@onready var root: Node = get_tree().current_scene
+@onready var main: Node = root.get_node("MainNode")
+@onready var player: CharacterBody3D  = main.get_node("MainPlayer")
+
 func _ready():
 	pass

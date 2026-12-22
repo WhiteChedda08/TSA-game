@@ -426,8 +426,6 @@ func _physics_process(delta: float) -> void:
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	move_and_slide()
 	
-	print(movement_locked)
-
 func _lock_movement(is_locking:bool):
 	movement_locked = is_locking
 
