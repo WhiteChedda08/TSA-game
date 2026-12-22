@@ -156,11 +156,20 @@ const coyote_time_value = 0.15
 const BASE_FOV = 75.0
 const FOV_CHANGE = 1.5
 
+#immediate connections
+var world_connections = {
+	"_lock_camera" = _lock_camera,
+	"_lock_movement" = _lock_movement
+}
+
 # Eliminate Mouse
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	world_node._lock_camera.connect(_lock_camera)
-	world_node._lock_movement.connect(_lock_movement)
+	for con in world_connections.keys():
+		if world_node[con]:
+			world_node[con].connect(world_connections[con])
+	#world_node._lock_camera.connect(_lock_camera)
+	#world_node._lock_movement.connect(_lock_movement)
 	head_position = head.position
 # Move Camera
 func _unhandled_input(event):
