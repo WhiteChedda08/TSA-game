@@ -1,5 +1,7 @@
 extends CharacterBody3D
-signal _lock_camera(locking:bool)
+
+# General Stuff
+@onready var world_node: Node3D = $".."
 # Player pivots
 @onready var nek: Node3D = $nek
 @onready var head: Node3D = $nek/head
@@ -7,7 +9,6 @@ signal _lock_camera(locking:bool)
 @onready var camera: Camera3D = $nek/head/eyes/camera
 
 # Animation Stuff
-
 #Air Fuel Bar
 @onready var stamina_bar: TextureProgressBar = $"../CanvasLayer/Stamina/CenterContainer/StaminaBar"
 
@@ -46,6 +47,7 @@ var head_position = Vector3.ZERO
 var ignore_gravity = false
 # States
 var cam_locked = false
+var movement_locked = false
 var walking = false
 var sprinting = false
 var crouching = false
@@ -154,10 +156,20 @@ const coyote_time_value = 0.15
 const BASE_FOV = 75.0
 const FOV_CHANGE = 1.5
 
+#immediate connections
+var world_connections = {
+	"_lock_camera" = _lock_camera,
+	"_lock_movement" = _lock_movement
+}
+
 # Eliminate Mouse
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	_lock_camera.connect(lock_camera)
+	for con in world_connections.keys():
+		if world_node[con]:
+			world_node[con].connect(world_connections[con])
+	#world_node._lock_camera.connect(_lock_camera)
+	#world_node._lock_movement.connect(_lock_movement)
 	head_position = head.position
 # Move Camera
 func _unhandled_input(event):
@@ -326,7 +338,6 @@ func tick_air(delta:float):
 	air_fuel += delta * (air_regen_passive + (air_regen * (clamp(floor_time, 0, air_ground_floor_time)/air_ground_floor_time))) 
 	stamina_bar.value += delta * (air_regen_passive + (air_regen * (clamp(floor_time, 0, air_ground_floor_time)/air_ground_floor_time))) 
 	air_fuel = clamp(air_fuel, air_min, air_max)
-	print(air_fuel)
 		
 func _process(delta: float) -> void:
 	#setting camera
@@ -399,8 +410,10 @@ func _physics_process(delta: float) -> void:
 	if sliding:
 		local_mult = 0
 	#the velocity components are now added together
-	velocity = motion.velocity.global + head.transform.basis * (motion.velocity.local * local_mult)
 	
+	velocity = motion.velocity.global + head.transform.basis * (motion.velocity.local * local_mult)
+	if movement_locked:
+		velocity = Vector3.ZERO
 	if (external_motion.dash.global.length() > 1):
 		motion.velocity.global.y = 0
 	
@@ -412,6 +425,11 @@ func _physics_process(delta: float) -> void:
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	move_and_slide()
+	
+	print(movement_locked)
 
-func lock_camera(is_locking:bool):
+func _lock_movement(is_locking:bool):
+	movement_locked = is_locking
+
+func _lock_camera(is_locking:bool):
 	cam_locked = is_locking
