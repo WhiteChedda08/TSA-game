@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djl8q2kn3tp1e"
+path="res://.godot/imported/JDSherbert - Footstep Foley SFX Pack - Footstep (Snow - 2).wav-41c8360b809615e8d614c2bd1dd9350e.sample"
+
+[deps]
+
+source_file="res://JDSherbert - Footstep Foley SFX Pack (FREE)/Stereo/wav (HD)/JDSherbert - Footstep Foley SFX Pack - Footstep (Snow - 2).wav"
+dest_files=["res://.godot/imported/JDSherbert - Footstep Foley SFX Pack - Footstep (Snow - 2).wav-41c8360b809615e8d614c2bd1dd9350e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

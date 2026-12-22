@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d1jr7ie2koag5"
+path="res://.godot/imported/JDSherbert - Footstep Foley SFX Pack - Footstep (Wood - 1).wav-d51af43c3e4fe94b897d57f40f7303cc.sample"
+
+[deps]
+
+source_file="res://JDSherbert - Footstep Foley SFX Pack (FREE)/Stereo/wav (SD)/JDSherbert - Footstep Foley SFX Pack - Footstep (Wood - 1).wav"
+dest_files=["res://.godot/imported/JDSherbert - Footstep Foley SFX Pack - Footstep (Wood - 1).wav-d51af43c3e4fe94b897d57f40f7303cc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

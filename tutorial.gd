@@ -5,7 +5,6 @@ extends Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	emit_signal("_lock_camera", true)
-	await get_tree().create_timer(1.5).timeout
 	animation_player_2.play("BootUp")
 	await get_tree().create_timer(9).timeout
 	animation_player.play("WakeUp")

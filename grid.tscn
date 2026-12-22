@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://c3atx1q0g2anm"]
 
+[ext_resource type="Script" uid="uid://copou6eeb6bv0" path="res://grid.gd" id="1_5xkti"]
 [ext_resource type="Script" uid="uid://cj7slirpwl27c" path="res://scripts/character_body_3d.gd" id="1_84v8o"]
 [ext_resource type="AudioStream" uid="uid://c16n64qnaqh3u" path="res://footsteps-walking-on-wood-sneakers-gfx-sounds-2-2-00-14.mp3" id="2_mel50"]
 [ext_resource type="AudioStream" uid="uid://hh71ti4ihgal" path="res://30 Sci-fi Space Trakcs Music Pack/30 Sci-fi Space Tracks/Loops/mp3/15. Collapse of the Core (Loop).mp3" id="4_fqc2p"]
 [ext_resource type="Shader" uid="uid://b0o7s7qjsw0k5" path="res://Grid.gdshader" id="4_p1qhe"]
 [ext_resource type="Script" uid="uid://b2802qnmdbxgl" path="res://audio_stream_player_3d.gd" id="5_wmkmj"]
+[ext_resource type="Texture2D" uid="uid://3ipqedh4hhrl" path="res://Game UI collection FREE version/PNG/button/White/1x/Asset 19.png" id="6_kc0yb"]
+[ext_resource type="Texture2D" uid="uid://c0okdclcmefv4" path="res://Game UI collection FREE version/PNG/Borders/White/Group 4 copy.png" id="7_hsp7l"]
+[ext_resource type="Texture2D" uid="uid://di28oyap8pbd2" path="res://Game UI collection FREE version/PNG/Button with border/White/1x/Asset 8.png" id="8_5xkti"]
+[ext_resource type="Texture2D" uid="uid://b8ndcu075ejde" path="res://Game UI collection FREE version/PNG/Bars/white/x1/Asset 5.png" id="9_7jn42"]
+[ext_resource type="Texture2D" uid="uid://c1fr8eq6y7wpi" path="res://tactical-ui-kit/svg/phosphor/icons/icon_gas_can.svg" id="10_1opga"]
+[ext_resource type="Texture2D" uid="uid://baiaqprou6wjg" path="res://Game UI collection FREE version/PNG/Bars/white/x1/Asset 12.png" id="11_njo5y"]
+[ext_resource type="Texture2D" uid="uid://dyd0nhs6o6fsf" path="res://Game UI collection FREE version/PNG/Bars/Blue/x1/Asset 8.png" id="12_mbq38"]
+[ext_resource type="Texture2D" uid="uid://gu4cmy6ueghm" path="res://tactical-ui-kit/svg/phosphor/hud/crosshair_heavy.svg" id="13_konqy"]
+[ext_resource type="FontFile" uid="uid://bqhojl8rhcprf" path="res://Bruno_Ace_SC/BrunoAceSC-Regular.ttf" id="15_7jn42"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sle3t"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -570,7 +580,396 @@ _data = {
 &"StageTwo": SubResource("Animation_xw4xy")
 }
 
+[sub_resource type="Animation" id="Animation_1opga"]
+resource_name = "Loading"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5333333, 2.7666667, 3.0333335, 3.2666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0), Color(0, 0, 0, 0.53333336), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/BootUp/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667, 0.23333335, 1.6666666, 1.7666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "Init", "Initiating Calibr", "Initiating Calibration Test 1...", "Initiating Calibration Test 1...", ""]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/BootUp/Label2:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.2, 0.3, 1.8, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "------------------", "------------------", ""]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/BootUp/Label3:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.3, 0.36666667, 0.4, 0.43333334, 0.5, 0.56666666, 0.6, 1.8666667, 1.9666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "Load", "Con", "Connecti", "Connection:", "Connection: Sec", "Connection: Secure", "Connection: Secure", ""]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/BootUp/Label4:text")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.0333333, 0.6666667, 0.7333333, 0.7666666, 0.8, 0.86666673, 0.93333334, 0.96666664, 1.0333333, 1.9666667, 2.0666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["", "", "Load", "Loading Cal", "Loading Calibratio", "Loading Calibration Data: 2%", "Loading Calibration Data: 37%", "Loading Calibration Data: 69%", "Loading Calibration Data: Complete", "Loading Calibration Data: Complete", ""]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/BootUp/Label5:text")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(-0.03333334, 1.0666667, 1.1666666, 2.0333333, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "
+", "
+------------------
+", "
+------------------
+", "
+"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/BootUp/Label6:text")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(-0.03333334, 1.0333335, 1.1666666, 1.2333333, 1.3, 1.3666667, 2.1333334, 2.2666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": ["
+", "", "
+", "
+Init", "
+Initializing Te", "
+Initializing Test 1...", "
+Initializing Test 1...", ""]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Asset19:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(-0.033333346, 2.6333334, 2.7666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.51, 0.51)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/Group4Copy:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(-0.03333336, 2.7333333, 2.8333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.1, -0.10000003)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/Group4Copy2:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(-0.0333333, 2.8333333, 2.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.1, -0.10000125)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Asset8:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 2.9333334, 3.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.4, 0.4)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/Asset5:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 3.0333333, 3.1666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.2, 0.2)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/IconGasCan:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 3.1333334, 3.2666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CanvasLayer/Stamina:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 3.2333333, 3.3666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0.17, 0.17)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/Cursor:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(-0.033333335, 3.3666666, 3.4666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_njo5y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/BootUp/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/BootUp/Label2:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/BootUp/Label3:text")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/BootUp/Label5:text")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+"]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/BootUp/Label6:text")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+"]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/BootUp/Label4:text")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Loading Calibration Data: Complete"]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/Asset19:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.51, 0.51)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("CanvasLayer/Group4Copy:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, -0.10000003)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("CanvasLayer/Group4Copy2:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, -0.10000125)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("CanvasLayer/Asset8:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("CanvasLayer/Asset5:scale")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2, 0.2)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("CanvasLayer/IconGasCan:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("CanvasLayer/Stamina:scale")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.17, 0.17)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("CanvasLayer/Cursor:scale")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mbq38"]
+_data = {
+&"Loading": SubResource("Animation_1opga"),
+&"RESET": SubResource("Animation_njo5y")
+}
+
 [node name="Node3D" type="Node3D" unique_id=2034682933]
+script = ExtResource("1_5xkti")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1326681905]
 environment = SubResource("Environment_fqc2p")
@@ -626,13 +1025,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3000002)
 stream = ExtResource("2_mel50")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=497592152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -21.199999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, -21.199999)
 use_collision = true
 size = Vector3(6, 1, 8)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=242779890]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.5, -43)
 use_collision = true
 size = Vector3(6, 1, 13)
 material = SubResource("ShaderMaterial_l4avf")
@@ -645,43 +1044,43 @@ size = Vector3(154, 1, 87)
 material = SubResource("StandardMaterial3D_84v8o")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=333797982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 3.5004997, -56)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -16.4995, -56)
 use_collision = true
 size = Vector3(1, 7, 12)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1233024439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.5004997, -66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -16.4995, -66)
 use_collision = true
 size = Vector3(1, 7, 12)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=686327019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49949998, -86.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20.4995, -86.5)
 use_collision = true
 size = Vector3(6, 1, 25)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=801065737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0062122, -88)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -17.993788, -88)
 use_collision = true
 size = Vector3(6, 1, 6)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1318230691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49949998, -108)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -18.4995, -108)
 use_collision = true
 size = Vector3(6, 1, 6)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=2061116919]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5005, -110.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, -16.4995, -110.5)
 use_collision = true
 size = Vector3(1, 5, 1)
 material = SubResource("ShaderMaterial_l4avf")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=1585562157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5005, -110.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -16.4995, -110.5)
 use_collision = true
 size = Vector3(1, 5, 1)
 material = SubResource("ShaderMaterial_l4avf")
@@ -1650,7 +2049,7 @@ size = Vector3(12, 130, 12)
 material = SubResource("ShaderMaterial_pqo76")
 
 [node name="CSGBox3D154" type="CSGBox3D" parent="." unique_id=367309846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.5, -43)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.5, -43)
 transparency = 0.98
 use_collision = true
 size = Vector3(5.8, 12, 12.900001)
@@ -13745,7 +14144,7 @@ size = Vector3(12, 130, 12)
 material = SubResource("ShaderMaterial_pqo76")
 
 [node name="CSGBox3D1882" type="CSGBox3D" parent="." unique_id=673300479]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.5000005, -21.199999)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.5, -21.199999)
 transparency = 0.98
 use_collision = true
 size = Vector3(5.8, 12, 7.9)
@@ -13759,7 +14158,7 @@ size = Vector3(5.8, 12, 13.900001)
 material = SubResource("ShaderMaterial_pqo76")
 
 [node name="CSGBox3D1884" type="CSGBox3D" parent="." unique_id=1399578845]
-transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, -0.041823626, -6.8995004, -86.51303)
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, -0.041823626, -26.8995, -86.51303)
 transparency = 0.98
 use_collision = true
 size = Vector3(5.9, 14, 24.9)
@@ -13794,7 +14193,7 @@ size = Vector3(7.7000003, 13, 6.8)
 material = SubResource("ShaderMaterial_pqo76")
 
 [node name="CSGBox3D1889" type="CSGBox3D" parent="." unique_id=1826745177]
-transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1.1, -0.041823626, -6.4495, -108.00803)
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1.1, -0.041823626, -24.449501, -108.00803)
 transparency = 0.98
 use_collision = true
 size = Vector3(5.9, 13, 5.3)
@@ -13877,7 +14276,7 @@ process_material = SubResource("ParticleProcessMaterial_r8ukp")
 draw_pass_1 = SubResource("BoxMesh_b0p4s")
 
 [node name="CSGBox3D1901" type="CSGBox3D" parent="." unique_id=76863969]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -21.299997)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.4, -21.299997)
 use_collision = true
 size = Vector3(2.9, 1, 3)
 material = SubResource("StandardMaterial3D_g2qvd")
@@ -13890,7 +14289,7 @@ process_material = SubResource("ParticleProcessMaterial_r8ukp")
 draw_pass_1 = SubResource("BoxMesh_b0p4s")
 
 [node name="CSGBox3D1902" type="CSGBox3D" parent="." unique_id=601163185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -13.4, -40)
 use_collision = true
 size = Vector3(2.9, 1, 3)
 material = SubResource("StandardMaterial3D_g2qvd")
@@ -13903,7 +14302,7 @@ process_material = SubResource("ParticleProcessMaterial_r8ukp")
 draw_pass_1 = SubResource("BoxMesh_b0p4s")
 
 [node name="CSGBox3D1903" type="CSGBox3D" parent="." unique_id=563049862]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -77.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -20.3995, -77.5)
 use_collision = true
 size = Vector3(2.9, 1, 3)
 material = SubResource("StandardMaterial3D_g2qvd")
@@ -13916,7 +14315,7 @@ process_material = SubResource("ParticleProcessMaterial_r8ukp")
 draw_pass_1 = SubResource("BoxMesh_b0p4s")
 
 [node name="CSGBox3D1904" type="CSGBox3D" parent="." unique_id=1337936826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -0.39949998, -107.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.049999952, -18.3995, -107.5)
 use_collision = true
 size = Vector3(2.9, 1, 3)
 material = SubResource("StandardMaterial3D_g2qvd")
@@ -13930,3 +14329,319 @@ draw_pass_1 = SubResource("BoxMesh_b0p4s")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1058857199]
 libraries/ = SubResource("AnimationLibrary_g2qvd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1688261399]
+
+[node name="Asset19" type="Sprite2D" parent="CanvasLayer" unique_id=267623785]
+modulate = Color(0.1882353, 0.9490196, 0.54509807, 0.7294118)
+position = Vector2(1167, 664)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("6_kc0yb")
+
+[node name="Group4Copy" type="Sprite2D" parent="CanvasLayer" unique_id=1267165535]
+modulate = Color(0.1882353, 0.9490196, 1, 0.7764706)
+position = Vector2(1199, 181)
+scale = Vector2(0.1, -0.10000003)
+texture = ExtResource("7_hsp7l")
+
+[node name="Group4Copy2" type="Sprite2D" parent="CanvasLayer" unique_id=1969438526]
+modulate = Color(0.1882353, 0.9490196, 1, 0.7764706)
+position = Vector2(-46, 466.00003)
+rotation = 3.1415925
+scale = Vector2(0.1, -0.10000125)
+texture = ExtResource("7_hsp7l")
+
+[node name="Asset8" type="Sprite2D" parent="CanvasLayer" unique_id=597849106]
+modulate = Color(1, 1, 1, 0.8627451)
+position = Vector2(207, 82)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_5xkti")
+
+[node name="Asset5" type="Sprite2D" parent="CanvasLayer" unique_id=1864098754]
+modulate = Color(0.1882353, 0.9490196, 0.54509807, 0.8117647)
+position = Vector2(80, 82)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_7jn42")
+
+[node name="IconGasCan" type="Sprite2D" parent="CanvasLayer" unique_id=129623714]
+modulate = Color(1, 1, 1, 0.88235295)
+position = Vector2(82, 83)
+texture = ExtResource("10_1opga")
+
+[node name="Stamina" type="Control" parent="CanvasLayer" unique_id=829948919]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 271.0
+offset_top = 118.0
+offset_right = 311.0
+offset_bottom = 158.00003
+scale = Vector2(0.17, 0.17)
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Stamina" unique_id=1854063297]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+use_top_left = true
+
+[node name="StaminaBar" type="TextureProgressBar" parent="CanvasLayer/Stamina/CenterContainer" unique_id=1807001443]
+modulate = Color(1, 1, 1, 0.96862745)
+layout_mode = 2
+value = 100.0
+texture_under = ExtResource("11_njo5y")
+texture_progress = ExtResource("12_mbq38")
+texture_progress_offset = Vector2(50, 25)
+tint_under = Color(0.35343763, 0.35343757, 0.3534376, 1)
+tint_progress = Color(0.1882353, 0.9490196, 1, 1)
+
+[node name="Cursor" type="Control" parent="CanvasLayer" unique_id=1448482329]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Cursor" unique_id=248033549]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -47.0
+offset_right = 48.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Cursor/CenterContainer" unique_id=919169528]
+layout_mode = 2
+texture = ExtResource("13_konqy")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1672069762]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(33.480003, 17.36)
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="BootUp" type="Control" parent="CanvasLayer" unique_id=1724322041]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/BootUp" unique_id=92119758]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 198.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+
+[node name="Label2" type="Label" parent="CanvasLayer/BootUp" unique_id=1234566226]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 38.0
+offset_right = 198.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+
+[node name="Label3" type="Label" parent="CanvasLayer/BootUp" unique_id=1241092126]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 58.0
+offset_right = 209.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+
+[node name="Label4" type="Label" parent="CanvasLayer/BootUp" unique_id=1279930370]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 76.0
+offset_right = 208.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "Loading Calibration Data: Complete"
+
+[node name="Label5" type="Label" parent="CanvasLayer/BootUp" unique_id=1749666066]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 69.0
+offset_right = 208.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label6" type="Label" parent="CanvasLayer/BootUp" unique_id=1745464726]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 90.0
+offset_right = 208.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label8" type="Label" parent="CanvasLayer/BootUp" unique_id=21570788]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 136.0
+offset_right = 208.0
+offset_bottom = 181.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+
+[node name="Label7" type="Label" parent="CanvasLayer/BootUp" unique_id=1935239572]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 130.0
+offset_right = 245.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label9" type="Label" parent="CanvasLayer/BootUp" unique_id=2072323851]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 158.0
+offset_right = 332.0
+offset_bottom = 203.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label10" type="Label" parent="CanvasLayer/BootUp" unique_id=1337833252]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 183.0
+offset_right = 332.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label11" type="Label" parent="CanvasLayer/BootUp" unique_id=69572119]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 206.0
+offset_right = 332.0
+offset_bottom = 251.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label12" type="Label" parent="CanvasLayer/BootUp" unique_id=1444551263]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 233.0
+offset_right = 332.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label13" type="Label" parent="CanvasLayer/BootUp" unique_id=1931377278]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 252.0
+offset_right = 332.0
+offset_bottom = 297.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label14" type="Label" parent="CanvasLayer/BootUp" unique_id=808427642]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 273.0
+offset_right = 332.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label15" type="Label" parent="CanvasLayer/BootUp" unique_id=573138684]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 317.0
+offset_right = 208.0
+offset_bottom = 362.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+
+"
+
+[node name="Label16" type="Label" parent="CanvasLayer/BootUp" unique_id=1786356388]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 314.0
+offset_right = 429.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+
+"
+
+[node name="Label17" type="Label" parent="CanvasLayer/BootUp" unique_id=1919927248]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 344.0
+offset_right = 332.0
+offset_bottom = 389.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label18" type="Label" parent="CanvasLayer/BootUp" unique_id=575028869]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 400.0
+offset_right = 208.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="Label19" type="Label" parent="CanvasLayer/BootUp" unique_id=2057994577]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 392.0
+offset_right = 332.0
+offset_bottom = 437.0
+theme_override_colors/font_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+theme_override_fonts/font = ExtResource("15_7jn42")
+text = "
+"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1915859779]
+libraries/ = SubResource("AnimationLibrary_mbq38")
+speed_scale = 0.5
