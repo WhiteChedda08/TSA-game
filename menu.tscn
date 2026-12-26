@@ -10,15 +10,21 @@
 [ext_resource type="AudioStream" uid="uid://cwp8hcmlo7tlo" path="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Cursor - 2.mp3" id="7_h1wq0"]
 [ext_resource type="AudioStream" uid="uid://ki2o87kkcleo" path="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Error - 2.mp3" id="8_dwrpx"]
 [ext_resource type="FontFile" uid="uid://bqhojl8rhcprf" path="res://Bruno_Ace_SC/BrunoAceSC-Regular.ttf" id="8_kk3ma"]
+[ext_resource type="Texture2D" uid="uid://cis2mcw52rpdv" path="res://tactical-ui-kit/svg/phosphor/hud/slot_normal.svg" id="9_4ndjb"]
 [ext_resource type="AudioStream" uid="uid://ov50o1x1eqqq" path="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Select - 1.mp3" id="9_nrnbx"]
+[ext_resource type="Texture2D" uid="uid://cv3xqprfmvp18" path="res://tactical-ui-kit/svg/phosphor/hud/slot_selected.svg" id="10_3ls4m"]
+[ext_resource type="Texture2D" uid="uid://dm21oihm0278q" path="res://tactical-ui-kit/svg/phosphor/hud/panel_primary_9slice.svg" id="10_5h80m"]
 [ext_resource type="AudioStream" uid="uid://c41t7pqh45txi" path="res://JDSherbert - Sci Fi UI SFX Pack (FREE)/Mono/mp3/JDSherbert - Sci Fi UI SFX Pack - Popup Close - 1.mp3" id="10_iqepy"]
+[ext_resource type="Texture2D" uid="uid://dyw8dneeb52ci" path="res://tactical-ui-kit/svg/phosphor/hud/panel_window_preview.svg" id="13_g7jxm"]
+[ext_resource type="Texture2D" uid="uid://b8nk1pl6anyhn" path="res://tactical-ui-kit/svg/phosphor/icons/icon_info.svg" id="14_jspdm"]
+[ext_resource type="Script" uid="uid://bo0qruqw43i0q" path="res://button.gd" id="15_oxnod"]
 
 [sub_resource type="Animation" id="Animation_kk3ma"]
 resource_name = "FadeIn"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../Demo/ColorRect:color")
+tracks/0/path = NodePath("../ColorRect:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -50,7 +56,7 @@ tracks/1/keys = PackedFloat32Array(0, 1, 30, 2.7, -14.6)
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../Demo/ColorRect:color")
+tracks/2/path = NodePath("../ColorRect:color")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -110,7 +116,7 @@ fog_density = 1.0
 fog_sky_affect = 0.593
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqepy"]
-bg_color = Color(2.0214916e-06, 0.5706842, 0.6042882, 1)
+bg_color = Color(0.105882354, 0.5411765, 0.30588236, 1)
 shadow_color = Color(0.38359725, 0.38359725, 0.38359722, 0.9882353)
 shadow_size = 100
 
@@ -127,66 +133,68 @@ shadow_color = Color(0.38359725, 0.38359725, 0.38359722, 0.9882353)
 shadow_size = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ls4m"]
-bg_color = Color(1, 1, 1, 0.77254903)
+bg_color = Color(0, 0, 0, 0.77254903)
 skew = Vector2(1, 0)
 shadow_color = Color(0.38359725, 0.38359725, 0.38359722, 0.9882353)
 shadow_size = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w25hu"]
-bg_color = Color(0.1882353, 0.9490196, 1, 1)
+bg_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
 shadow_color = Color(0.38359725, 0.38359725, 0.38359722, 0.9882353)
 shadow_size = 100
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_td6mg"]
-bg_color = Color(1, 1, 1, 0.76862746)
+bg_color = Color(0, 0, 0, 0.76862746)
 shadow_color = Color(0.38359725, 0.38359725, 0.38359722, 0.9882353)
 shadow_size = 100
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
-bg_color = Color(1, 1, 1, 1)
-skew = Vector2(1, 0)
-shadow_color = Color(0, 0.8290237, 0.9095715, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oxnod"]
+texture = ExtResource("9_4ndjb")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxnod"]
-bg_color = Color(0, 0.21568628, 0.21568628, 1)
-skew = Vector2(1, 0)
-shadow_color = Color(0, 0.827451, 0.9098039, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8uog0"]
+texture = ExtResource("10_5h80m")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jspdm"]
-bg_color = Color(1.92523e-06, 0.8538467, 0.8538706, 1)
-skew = Vector2(1, 0)
-shadow_color = Color(0, 0.827451, 0.9098039, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ls4m"]
+texture = ExtResource("10_3ls4m")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1wq0"]
-bg_color = Color(1, 1, 1, 1)
-shadow_color = Color(0, 0.8290237, 0.9095715, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gd0jp"]
+texture = ExtResource("9_4ndjb")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dwrpx"]
-bg_color = Color(1.92523e-06, 0.8538467, 0.8538706, 1)
-shadow_color = Color(0, 0.827451, 0.9098039, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_guify"]
+texture = ExtResource("10_5h80m")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7jxm"]
-bg_color = Color(1, 1, 1, 1)
-skew = Vector2(-1, 0)
-shadow_color = Color(0, 0.8290237, 0.9095715, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5h80m"]
+texture = ExtResource("10_3ls4m")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gd0jp"]
-bg_color = Color(0, 0.21514866, 0.21514872, 1)
-skew = Vector2(-1, 0)
-shadow_color = Color(0, 0.827451, 0.9098039, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ndjb"]
+texture = ExtResource("9_4ndjb")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
-bg_color = Color(1.92523e-06, 0.8538467, 0.8538706, 1)
-skew = Vector2(-1, 0)
-shadow_color = Color(0, 0.827451, 0.9098039, 1)
-shadow_size = 7
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w25hu"]
+texture = ExtResource("10_5h80m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_td6mg"]
+texture = ExtResource("10_3ls4m")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pwr14"]
+bg_color = Color(0.021386927, 0.20244089, 0.101237275, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8uog0"]
+bg_color = Color(0.017478155, 0.18145302, 0.08851541, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guify"]
+bg_color = Color(0.1882353, 0.9490196, 0.54509807, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
 
 [node name="menu" type="Node3D" unique_id=691069430]
 script = ExtResource("1_4hy44")
@@ -317,9 +325,9 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 1069.0001
-offset_top = -432.0
+offset_top = -435.0
 offset_right = 1689.2374
-offset_bottom = 621.0
+offset_bottom = 618.0
 grow_vertical = 2
 scale = Vector2(0.8400012, 0.79999995)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -335,19 +343,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 244.0
-offset_top = -284.0
-offset_right = 356.0
-offset_bottom = -241.0
+offset_left = 161.0
+offset_top = -282.0
+offset_right = 273.0
+offset_bottom = -239.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.2000003, 3.4012003)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+scale = Vector2(4, 4.251)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_oxnod")
-theme_override_styles/hover = SubResource("StyleBoxFlat_jspdm")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_oxnod")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8uog0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ls4m")
 text = "Play"
 script = ExtResource("5_l48gv")
 
@@ -357,18 +365,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 86.0
-offset_top = -58.99997
-offset_right = 230.0
-offset_bottom = -15.9999695
+offset_left = 45.0
+offset_top = -92.999985
+offset_right = 189.0
+offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.2, 3.4400024)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+scale = Vector2(4, 4.3)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_h1wq0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dwrpx")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_gd0jp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_guify")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5h80m")
 text = "Options"
 
 [node name="Quit" type="Button" parent="." unique_id=466449545]
@@ -377,19 +386,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 245.0
-offset_top = 152.00003
-offset_right = 357.0
-offset_bottom = 195.0
+offset_left = 167.0
+offset_top = 101.0
+offset_right = 279.0
+offset_bottom = 143.99997
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(3.2, 3.4400024)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+scale = Vector2(4, 4.3)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_kk3ma")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_g7jxm")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gd0jp")
-theme_override_styles/hover = SubResource("StyleBoxFlat_nrnbx")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_4ndjb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w25hu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_td6mg")
 text = "Quit
 "
 script = ExtResource("6_ecwwl")
@@ -412,16 +421,6 @@ theme_override_fonts/font = ExtResource("8_kk3ma")
 theme_override_font_sizes/font_size = 34
 text = "Demo"
 
-[node name="ColorRect" type="ColorRect" parent="Demo" unique_id=973590694]
-layout_mode = 0
-offset_left = -15.0
-offset_top = -544.0
-offset_right = 25.0
-offset_bottom = -504.0
-scale = Vector2(30.480003, 18.65147)
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
 [node name="AudioStreamPlayer3D3" type="AudioStreamPlayer3D" parent="." unique_id=605405698]
 stream = ExtResource("9_nrnbx")
 volume_db = 10.0
@@ -430,7 +429,59 @@ volume_db = 10.0
 stream = ExtResource("10_iqepy")
 volume_db = 10.0
 
+[node name="PanelWindowPreview" type="Sprite2D" parent="." unique_id=1250652961]
+position = Vector2(566, 300)
+scale = Vector2(3, 3)
+texture = ExtResource("13_g7jxm")
+
+[node name="Label" type="Label" parent="PanelWindowPreview" unique_id=252252324]
+offset_left = -38.666676
+offset_top = -35.0
+offset_right = 46.333324
+offset_bottom = -12.0
+theme_override_fonts/font = ExtResource("8_kk3ma")
+text = "!Caution!"
+
+[node name="Label2" type="Label" parent="PanelWindowPreview" unique_id=1342349898]
+custom_maximum_size = Vector2(200, 100)
+offset_left = -97.66667
+offset_top = -13.666664
+offset_right = 102.33333
+offset_bottom = 44.500004
+theme_override_fonts/font = ExtResource("8_kk3ma")
+theme_override_font_sizes/font_size = 8
+text = "StarRunner: XX35 was designed for keyboard and mouse, and may prove difficult to new players."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="PanelWindowPreview" unique_id=994005993]
+offset_left = -43.66667
+offset_top = 28.666666
+offset_right = 152.33333
+offset_bottom = 100.666664
+scale = Vector2(0.45408913, 0.4330081)
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 0
+theme_override_fonts/font = ExtResource("8_kk3ma")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_pwr14")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8uog0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_guify")
+text = "Understood"
+icon = ExtResource("14_jspdm")
+script = ExtResource("15_oxnod")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=973590694]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(30.480003, 18.65147)
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
 [connection signal="mouse_entered" from="Play" to="Play" method="_on_mouse_entered"]
 [connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
 [connection signal="mouse_entered" from="Quit" to="Quit" method="_on_mouse_entered"]
 [connection signal="pressed" from="Quit" to="Quit" method="_on_pressed"]
+[connection signal="mouse_entered" from="PanelWindowPreview/Button" to="PanelWindowPreview/Button" method="_on_mouse_entered"]
+[connection signal="pressed" from="PanelWindowPreview/Button" to="PanelWindowPreview/Button" method="_on_pressed"]

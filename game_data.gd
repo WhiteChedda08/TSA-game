@@ -20,7 +20,7 @@ func findFirstChildOfClass(parent, type_name: String):
 
 @onready var root: Node = get_tree().current_scene
 @onready var main: Node = root.get_node("MainNode")
-@onready var player: CharacterBody3D  = main.get_node("MainPlayer")
+##@onready var player: CharacterBody3D  = main.get_node("MainPlayer")
 
 func _ready():
 	pass
